@@ -16,8 +16,8 @@ This file tracks references at two different depths — keep them straight:
 
 ## Processing Ledger
 
-**Last full sweep:** 2026-11-05 (two new files found and processed; files between 2026-10-04 and 2026-10-11 were added and processed on their own)
-**Files in `evidence/sources/` at last sweep:** 90 of 90 processed (2026-11-05). Earlier: 73 of 73 at the 2026-10-04 sweep; 75, 81 and 88 after the 2026-10-09, 2026-10-10 and 2026-10-11 additions (the 2026-10-11 figure was first written as 87; the 2026-11-05 recount found 88)
+**Last full sweep:** 2026-12-01 (two new files found and processed). Before that: 2026-11-05 (two new files); files between 2026-10-04 and 2026-10-11 were added and processed on their own
+**Files in `evidence/sources/` at last sweep:** 92 of 92 processed (2026-12-01). 90 of 90 at the 2026-11-05 sweep. Earlier: 73 of 73 at the 2026-10-04 sweep; 75, 81 and 88 after the 2026-10-09, 2026-10-10 and 2026-10-11 additions (the 2026-10-11 figure was first written as 87; the 2026-11-05 recount found 88)
 
 **PDF highlight extraction (2026-10-09):** ran the extractor on the one file added today, `engility2014tasarAlaska`. 38 highlights (PDF pp. 3–12), no typed comments, no ink. Merged into its summary's `## Highlighted passages` section. The other PDFs were not re-run.
 
@@ -149,6 +149,18 @@ Rating scale (be honest — a register where everything is a 4 or 5 is not usefu
 | sun2020openap_aerospace-07-00104.pdf | `sun2020openap` (journal paper for the experiment's scoring model, D-017; was a web-only entry until the file was added 2026-10-11) | 4 | [4 - sun2020openap.md](literature-notes/summaries/4%20-%20sun2020openap.md) | 2026-10-11 |
 | air-traffic-by-the-numbers-FY2024.pdf | `faa2025airTrafficByNumbers` (FAA ATO fact book, FY2024 data; the official IFR flight count; no conflict counts) | 3 | [3 - faa2025airTrafficByNumbers.md](literature-notes/summaries/3%20-%20faa2025airTrafficByNumbers.md) | 2026-11-05 |
 | ModelingwithSysMLTutorial.pdf | `friedenthal2010modelingSysmlTutorial` (INCOSE 2010 tutorial slides; SysML v1, not v2) | 2 | [2 - friedenthal2010modelingSysmlTutorial.md](literature-notes/summaries/2%20-%20friedenthal2010modelingSysmlTutorial.md) | 2026-11-05 |
+| A_Framework_for_Modeling_Air_T.pdf | `viswanathan2010atcFeedbackFramework` (SAE paper 2009-01-3253, journal issue 2010; qualitative) | 4 | [4 - viswanathan2010atcFeedbackFramework.md](literature-notes/summaries/4%20-%20viswanathan2010atcFeedbackFramework.md) | 2026-12-01 |
+| Towards_a_functionally-formed_air_traffic_system-of-systems.pdf | `conway2005functionallyFormedSoS` (IEEE SMC 2005; position paper; found through Viswanathan's ref. 14) | 4 | [4 - conway2005functionallyFormedSoS.md](literature-notes/summaries/4%20-%20conway2005functionallyFormedSoS.md) | 2026-12-01 |
+
+**Distribution as of 2026-12-01:** 17 x 5, 32 x 4, 23 x 3, 16 x 2, 3 x 1, 1 x 0 — 92 rows (the 2026-11-05 count plus `viswanathan2010atcFeedbackFramework` and `conway2005functionallyFormedSoS`, both at 4).
+
+### Flags raised 2026-12-01 (2 files added by the owner)
+
+- **`viswanathan2010atcFeedbackFramework` (rated 4).** GE Aviation paper modeling U.S. ATC as a system of systems: a hierarchy of cascaded feedback loops (ATCSCC → ARTCC → sector/oceanic → TRACON → tower → airspace users) partitioned into strategic planning, tactical planning and tactical execution. Two of its stated gaps back the project's thread (SN-AIR-05 → SLR-INF-02, D-019): planning tools ignore aircraft-specific performance, MEL and fuel; and airlines are the last to receive revised plans. Qualitative only, 2009-era facts, many web references (including Wikipedia): cite for framing, not for operational facts.
+- **Bib year.** SAE paper number and copyright say 2009; the journal issue (SAE Int. J. Aerosp. 3(1)) is 2010. Verified on SAE Mobilus.
+- **Highlights merged.** 7 digital highlights by the owner (all PDF p. 7) are in the summary's `## Highlighted passages`. One ink mark was counted, not extracted.
+- **`conway2005functionallyFormedSoS` (rated 4).** Found through Viswanathan's ref. 14 and added by the owner. Describes ATM by function (over-demand regulation, route planning, sequencing, separation, spacing, collision avoidance) and argues each function's nature should set whether it is centralized or distributed. Citable for: constituents optimize for their own criteria (§9); no constituent has the whole picture, e.g. the dispatcher's company data (SLR-INF-02); conflict resolution is distributed across controllers "with little coordination"; aircraft rarely get the more efficient altitude they could fly. It argues for distributed ATC, which the project does not; cite it for framing. Last page of the bib range inferred.
+- **Haraldsdottir et al. (2000) not obtainable.** "ATM Preliminary Design Process and Future Operational Concept Evaluation" (Free Flight DAG-TM Workshop, NASA Ames, May 2000) was not found online on 2026-12-01. Two related NEXTOR slide decks were checked (Schwab, Chicago case study; Haraldsdottir 1997, ATM operational concept synthesis); neither contains the efficiency / throughput / safety assignment per level, so neither was added. Cite that idea only as reported by `viswanathan2010atcFeedbackFramework`. Nothing rated 0–1.
 
 **Distribution as of 2026-11-05 (recounted from the table rows):** 17 x 5, 30 x 4, 23 x 3, 16 x 2, 3 x 1, 1 x 0 — 90 rows, one per file in `evidence/sources/` (90 files besides `references.bib`). The recount settles the doubt in the 2026-10-11 note below: the Pilon row was not inside the 85, so that count was 88 (30 x 4), not 87.
 
@@ -514,6 +526,7 @@ Status values: `not started` · `in progress` · `annotated` · `mapped to archi
 | FAA Order 7210.3EE_Bsc_w_Chg_1_2_and_3_dtd_7-9-26.pdf | `faa2025jo72103ee` | FAA order (government) | not started — TFM-side source (Ch. 18) for to-do §4 and the AOC ↔ ATCSCC link; key ¶ pointers and the verified operator ↔ ATCSCC flows are in its summary |
 | AIM_Basic_w_Chg_1_and_2_and_3_dtd_7-9-26_FINAL.pdf | `faa2025aim` | FAA manual (government; guidance, not regulation) | not started — flight-crew-side source for to-do §4, registered 2026-10-04; Section 5-5 read in full and the owner's highlights (Ch. 4, §5-1 to §5-3) merged into its summary; §5-4 arrivals not yet read |
 | 7110.10EE_Bsc_dtd_2-20-25.pdf | `faa2025jo711010ee` | FAA order (government) | not started — flight plan content (Appendix A) and handling (§6-2) only; feeds the §10 information-object model more than §4 |
+| A_Framework_for_Modeling_Air_T.pdf | `viswanathan2010atcFeedbackFramework` | journal article (SAE) | not started — registered 2026-12-01; ATC hierarchy as feedback loops, planning-vs-execution gaps (airlines last to learn of revised plans; planners ignore aircraft performance) |
 | — (nominal IFR flight-crew and dispatch authority: 14 CFR 91/121, AC 121-32A, airline FOM) | none yet | FAA/airline source(s) TBD | not started — still to identify per to-do §4 |
 
 ### MBSE methodology & systems-architecture references (not yet tied to a to-do §; background/methods reading)
@@ -541,6 +554,7 @@ Status values: `not started` · `in progress` · `annotated` · `mapped to archi
 | Article Modeling and Analysis of Unmanned Aerial Vehicle System Leveraging Systems Modeling Language (SysML).pdf | `hossain2022uavSysml` | journal article (MDPI Systems) | not started |
 | Conceptual Modeling of Cyber-Physical Gaps in Air Traffic Control.pdf | `mordecai2018cyberPhysicalGapAtc` | conference paper (Procedia CS) | not started — likely relevant to trajectory-intent framing |
 | Creating Executable Agent-Based Models Using SysML.pdf | `maheshwari2015sysmlAbmAtc` | conference paper (INCOSE) | not started |
+| Towards_a_functionally-formed_air_traffic_system-of-systems.pdf | `conway2005functionallyFormedSoS` | conference paper (IEEE SMC) | not started — registered 2026-12-01; ATM functions and their centralized/distributed bias; SoS framing for report Section 1 and §6 |
 | FIXM_US_Extension_v4.4.0_Logical_Model_Diagrams.pdf | `faaFixmUsExtension2024` | FAA data-standard diagram export | not started — candidate reference for §6/§10 data-model work |
 | Flight Control System Modeling with SysML to Support Validation, Qualification and Certification.pdf | `mhenni2016fcsSysml` | conference paper (IFAC) | not started |
 | Formal modeling of a complex adaptive air traffic control system.pdf | `jarrar2018formalAtcEventB` | journal article | not started |
