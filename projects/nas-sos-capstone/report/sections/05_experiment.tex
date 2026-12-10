@@ -10,7 +10,7 @@ The experiment tests the airline-to-ATC interface proposed in Section~\ref{sec:p
 \subsection{Scenario}
 \label{sec:scenario}
 
-The scenario used to explore the value of the proposed interface is a simple one -- four aircraft in one invented en-route sector, shown as one snapshot depicted in Figure~\ref{fig:scenario-plan}: a crossing pair at the same level and two aircraft in trail 2,000 ft below. 
+The scenario used to explore the value of the proposed interface is a simple one -- four aircraft in one invented en-route sector, shown as one snapshot in Figure~\ref{fig:scenario-plan}, with a crossing pair at the same level and two aircraft in trail 2,000 ft below. 
 
 \begin{figure}[htbp]
 \centering
@@ -19,38 +19,33 @@ The scenario used to explore the value of the proposed interface is a simple one
 \label{fig:scenario-plan}
 \end{figure}
 
-The crossing pair is at FL380, which places the heavy aircraft near its service ceiling (Figure~\ref{fig:envelope}). The two trailing aircraft are at FL360. The decision is made 12 minutes before AC1 and AC2 reach the waypoint, within the look-ahead of 5 to 12 minutes that controllers at most of the centers in \textcite{kirwan2001coraStrategies} reported working to. Figure~\ref{fig:scenario-profile} shows what follows when AC2 is moved down 4,000 ft: it descends for about 3.6 minutes, holds FL340 for 15 minutes while AC1, AC3 and AC4 pass, and climbs back for about 6.4 minutes. The 15-minute hold is about 5 minutes longer than the minimum that would let the three aircraft pass at minimum separation, which allows for delays in radio contact. Apart from this timeline, the scenario is a single snapshot that is scored, not simulated over time, as in the studies that informed it (\cite{kirwan2001coraStrategies}, \cite{fothergill2013resolutionHeuristics}).
+The crossing pair is at FL380, which places the heavy aircraft near its service ceiling (Figure~\ref{fig:envelope}). The two trailing aircraft are at FL360. The decision is made 12 minutes before AC1 and AC2 reach the waypoint, within the look-ahead of 5 to 12 minutes that controllers at most of the centers in \textcite{kirwan2001coraStrategies} reported working to. Figure~\ref{fig:scenario-profile} shows what follows when AC2 is moved down 4,000 ft. It descends for about 3.6 minutes, holds FL340 for 15 minutes while AC1, AC3 and AC4 pass, and climbs back for about 6.4 minutes. The 15-minute hold is about 5 minutes longer than the minimum that would let the three aircraft pass at minimum separation, which allows for delays in radio contact. Apart from this timeline, the scenario is a single snapshot that is scored, not simulated over time, as in the studies that informed it (\cite{kirwan2001coraStrategies}, \cite{fothergill2013resolutionHeuristics}).
 
 \begin{figure}[htbp]
 \centering
 \figorbox[0.95\textwidth]{scenario_altitude_vs_time.png}{\texttt{figures/scenario\_altitude\_vs\_time.png}}
-\caption{Level against time when AC2 is moved down 4,000 ft and back. The decision is made 12 minutes before AC1 and AC2 reach the waypoint and the descent starts a minute later; AC2 holds FL340 for 15 minutes while AC1, AC3 and AC4 pass, then climbs back. Descent and climb times are from OpenAP at AC2's mass.}
+\caption{Time-based vertical profile when AC2 is moved down 4,000 ft and back. The decision is made 12 minutes before AC1 and AC2 reach the waypoint and the descent starts a minute later; AC2 holds FL340 for 15 minutes while AC1, AC3 and AC4 pass, then climbs back. Descent and climb times are from OpenAP at AC2's mass.}
 \label{fig:scenario-profile}
 \end{figure}
-
-\plantodo{S11 (owner's note, 2026-10-11 print, page 11)}{\textbf{``Justify one scenario (time) and expand as possible.''} Say that one scenario is studied because of the time available in one term, name what a second scenario would add, and list the variations that are run on the one scenario (similar weights, the climb closed, a crossing pair at or below FL350).}
 
 
 \subsection{Cases and Resolution Options}
 \label{sec:experiment-method}
 
-
-\plantodo{S11}{\textbf{More realistic comparison?} Consider expanding to include a case that mimics EPP, which enables better understanding of the current trajectories and speed envelope (as evidenced by ETA windows). What else can be derived from EPP info in a split-second assessment? Also, should we throw "typical weight errors" into the tool and see their impact on the system's ability to make good decisions? How might that factor into the model? Also consider how to integrate the concept of the system identifying conflicts: EDST is an integrated function of ERAM used by the sector team for **strategic planning**. It uses the *current plan* (what the en route automation predicts the aircraft will fly, possibly including clearances not yet issued), forecast winds, aircraft performance characteristics, and track data to derive expected trajectories and **predict conflicts** between aircraft and between aircraft and special-use/designated airspace; it also provides trial planning and flight-data management.}
-
-Four cases are considered of varying levels of apriori information, and are summarized in Table~\ref{tab:cases}. The decider's knowledge of the aircraft's perfomance and the relative expense of airline costs determines which resolution options it can offer. 
+Four cases are considered, each with differing levels of apriori information, and are summarized in Table~\ref{tab:cases}. The decider's knowledge of the aircraft's perfomance and the relative expense of airline costs determines which resolution options it can offer. 
 
 \begin{table}[h]
 \centering
-\caption{Conflict resolution options available to a controller with different levels of information about the aircraft. }
+\caption{Conflict resolution options available to a controller.}
 \label{tab:cases}
 \begin{tabular}{@{}llp{6.2cm}l@{}}
 \toprule
 Case & Decider & Information & Climb rule applies? \\
 \midrule
 A & Controller, by rule & Type, level, speed, route & Yes \\
-B & Controller, with decision aid & Nominal weight per type & Yes \\
-C & Controller, with decision aid & Shared weight and cost index & No \\
-D & Controller, with decision aid & Shared weight, cost index and delay margin & No \\
+B & Controller, with decision aid & A's, plus nominal weight per type & Yes \\
+C & Controller, with decision aid & A's, plus shared weight and cost index & No \\
+D & Controller, with decision aid & A's, plus shared weight, cost index and delay margin & No \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -83,13 +78,11 @@ O10 & -- & Descend 4,000 ft & -- & -- \\
 \end{tabular}
 \end{table}
 
-\plantodo{S11}{\textbf{Resolution options.} State which aircraft descends and the tie-breaker (decided 2026-10-29: case A moves AC2, which has no in-trail traffic on its track), and whether the aircraft is cleared back up. For each option give the instructions it costs now, the follow-up it creates, and what the decider must know to use it. Cite \cite{fothergill2013resolutionHeuristics} for the instruction accounting.}
-
-The conflict depicted in the scenario can be resolved by several options, which are listed in Table~\ref{tab:options} and are available to all four cases, with the exception of options 3 and 4, which are not available for cases A and B for reasons described previously.
+The conflict depicted in the scenario can be resolved by several options, which are listed in Table~\ref{tab:options} and are available to all four cases, with the exception of options 3 and 4, which are not available for Cases A and B for reasons described previously.
 
 Options 1 and 2 are descents of the heavy and light aircraft, respectively. A descent is the most common resolution option observed in practice \cite{rantanen2012conflictManeuvers}. It is the safest option, as it is robust to heavy aircraft, which may be operating near their service ceiling with little room to maneuver. Cases A and B will be unable to discern a difference in cost between the two options due to limited knowledge. 
 
-Options 3 and 4 are climbs of the heavy and light aircraft, respectively, which are not available to cases A and B due to the climb rule. If A and B were able to consider climbs they would be similarly ignorant to the relative benefit and safety associated with the lighter aircraft climbing. 
+Options 3 and 4 are climbs of the heavy and light aircraft, respectively, which are not available to Cases A and B due to the climb rule. If A and B were able to consider climbs they would be similarly ignorant to the relative benefit and safety associated with the lighter aircraft climbing. 
 
 In Options 5 and 6, a lateral modification is assigned by the controller to achieve separation without the need for changes to flight level. Option 7 considers a speed reduction of the heavy aircraft, which is a less common resolution option, but which is practical and straight forward way to achieve separation if there is sufficient separation on either side of the pair. Aircraft 3 and 4 complicate its application to this scenario. 
 
@@ -107,8 +100,6 @@ Each option is scored along several lines, to highlight the ways different actio
     \item all aircraft in the sector,
     \item the airspace as a whole, including the cost of controller actions, airline schedule impacts, and environmental impacts.
 \end{itemize}
-
-\plantodo{S11}{\textbf{Review items.} Still need to be checked against \texttt{simulation/experiment\_scoring.py}. Also, need to finalize what costs will be included where, based on the models. Current content is a draft.}
 
 Individual aircraft costs are limited to time and fuel, and are equated through the use of a standard industry conversion with the cost index (CI). For aircraft $i$ the cost of an option is its extra fuel plus its cost index times its extra time, in kilograms of fuel, the form used in \cite{mori2022massCruise}:
 \begin{equation}
@@ -131,7 +122,7 @@ Case A applies its rule, one descent. Each automated case chooses, among the opt
 
 Schedule reliability enters as a step cost, as described by \cite{pilon2019udppMargins}, which occurs when a flight with connections is delayed past a given threshold. At the time threshold associated with missed connections, the flight incurs a cost $K$ on top of Eq.~\ref{eq:ac-cost}. No sourced value of $K$ is presently held, so the tables report whether the threshold is crossed, not a dollar figure.
 
-Carbon dioxide can be derived from the chemical formula of Jet-A fuel, as 3.16 kg per kilogram of fuel \cite{icao2024icecMethodology}. Instructions issued by controllers are counted for those required to resolve the initial conflict as well as those to clear the aircraft back to its original path, but are not presently converted to a USD cost. An aircraft moved to a level where it burns less fuel per nautical mile stays there once the conflict has cleared: it needs no instruction to return, and no return is costed. Any other aircraft moved is cleared back to its planned level, and its return is costed.
+Carbon dioxide can be derived from the chemical formula of Jet-A fuel, as 3.16 kg per kilogram of fuel \cite{icao2024icecMethodology}. Instructions issued by controllers are counted for those required to resolve the initial conflict as well as those to clear the aircraft back to its original path, but are not presently converted to a USD cost. An aircraft moved to a level where it burns less fuel per nautical mile stays there once the conflict has cleared, so it needs no instruction to return and no return is costed. Any other aircraft moved is cleared back to its planned level, and its return is costed.
 % Added 2026-11-14: the owner's markup set Table 8 to stay_at_new_level: if_better ("Run with stay @ new level, if better").
 
 \begin{figure}[htbp]
@@ -146,8 +137,6 @@ Carbon dioxide can be derived from the chemical formula of Jet-A fuel, as 3.16 k
 Calculating a fuel and time cost involves defining a truth model to enable comparison of the resultant airspace performance observed as a result of resolving conflicts using the various optoins. The OpenAP (open aircraft performance model, TU Delft) is used to define that entitled information and supplies fuel flow, thrust and drag for the scenario aircraft, which are combined in the equations of motion to determine fuel and time deltas.
 
 Each aircraft is a point mass in steady flight at a constant Mach number. Drag, maximum thrust and fuel flow are taken from OpenAP \cite{sun2020openap}, which uses a two-term drag polar and, above 30,000 ft, the two-shaft turbofan thrust model of \textcite{bartel2008thrustFuel}. 
-
-\plantodo{S11, S12}{\textbf{OpenAP Review}Read Sections 5 and 7 of the OpenAP paper (pp.~6 to 17) before submission. What the paper says about its own accuracy is in \texttt{evidence/literature-notes/summaries/4 - sun2020openap.md} and belongs in the discussion of the truth model's uncertainty (Section~\ref{sec:experiment-results}).}
 
 A descent is flown at OpenAP's typical constant-Mach descent rate for the type, about 1,100 ft/min. A climb is flown at maximum thrust, at the rate that thrust allows and no more than 1,500 ft/min. A level is available to an aircraft only if it would still have 150 ft/min of climb left there. Cases A and B do not know the mass and so cannot make that test; they offer a climb only at or below FL350, which the scenario does not explore. Cases C and D make it at the aircraft's actual mass. Figure~\ref{fig:envelope} depicts a typical flight envelope, drawn assuming lift equals weight and using the OpenAP models. 
 
@@ -172,7 +161,3 @@ The model makes the following simplifications:
 \item \textbf{Mass is constant.} Fuel burned during the manoeuvre does not reduce the mass.
 \item \textbf{The low-speed limit rests on an assumed maximum lift coefficient} ($C_{L\max} = 1.45$) and is a stall margin, not a buffet boundary.
 \end{enumerate}
-
-% 2026-11-14 (owner's markup): the flight-path-angle note is not added ("Don't add FPA note"), and Table 8 is now
-% run with stay_at_new_level: if_better ("Run with stay @ new level, if better"), so the one-way costing of a climb
-% no longer arises: a climb to a better level stays, and a climb to a worse one comes back with its descent costed.

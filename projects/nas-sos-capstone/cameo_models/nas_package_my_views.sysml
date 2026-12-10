@@ -67,7 +67,7 @@ package MyViews {
             filter @ AirspaceManagementIBD::IBDVisible;
         }
 
-        // caption: Airspace management internal block diagram, detailed level: adds traffic flow management (the Command Center, the traffic management unit and the flow management tools)
+        // caption: Airspace management internal block diagram at the detailed level, which adds traffic flow management (the Command Center, the traffic management unit and the flow management tools)
         // note: ATC's decision support (decisionSupport : AtcDecisionSupport) is the En Route Decision Support Tool (EDST), the conflict probe in the en route automation (ERAM) that the sector controllers use (FAA JO 7110.65BB, para. 13-1-1). It is not a Command Center tool.
         // note: Today EDST uses generic aircraft performance; the airline's performance share shown arriving at it is the proposed improvement, not part of today's system.
         view airspaceManagementIbdDetail : InterconnectionView {
@@ -90,7 +90,7 @@ package MyViews {
         }
 
         // placement: body
-        // caption: Aircraft internal block diagram, detailed level: adds propulsion, airframe, landing gear, utilities, and the fuel and power links
+        // caption: Aircraft internal block diagram at the detailed level, which adds propulsion, airframe, landing gear, utilities, and the fuel and power links
         view aircraftIbdDetail : InterconnectionView {
             attribute showInheritedRows = false; // CLI only: hide inherited (^) rows such as performedActions
             // Detailed aircraft IBD (D-011): adds everything tagged #IBDDetail (propulsion,
@@ -127,7 +127,7 @@ package MyViews {
         }
 
         // placement: body
-        // caption: ATC resolves a conflict: the studied decision, branching on what the controller knows (cases A to D)
+        // caption: The studied decision, in which ATC resolves a conflict by branching on what the controller knows (cases A to D)
         view resolveConflictActivity : ActionFlowView {
             expose NominalOpsActivity::ResolveConflict::**;
         }
@@ -146,7 +146,7 @@ package MyViews {
 
         // ---- Structure: BDD and the domain IBDs in nas_block_diagrams.sysml (D-029) ----
 
-        // caption: NAS block definition diagram: the modeled domains and the context-diagram systems, composition only
+        // caption: NAS block definition diagram of the modeled domains and the context-diagram systems, showing composition only
         view nasBdd : GeneralView {
             attribute showInheritedRows = false; // CLI only
             attribute maxCompartmentEntries = 0; // CLI only: hide attribute/action compartments; composition lines only
@@ -155,7 +155,7 @@ package MyViews {
             render asTreeDiagram;
         }
 
-        // caption: Flight operations internal block diagram: the airline operations center's roles
+        // caption: Flight operations internal block diagram showing the airline operations center's roles
         view flightOperationsIbd : InterconnectionView {
             attribute showInheritedRows = false; // CLI only
             expose NASBlockDiagrams::FlightOperationsInternals::*::**;
@@ -178,7 +178,7 @@ package MyViews {
 
         // ---- Behavior: the aircraft's state machine in nas_state_aircraft.sysml (D-035) ----
 
-        // caption: Aircraft state machine: the clearance the aircraft is flying, from the ground before departure to the ground after arrival
+        // caption: Aircraft state machine tracking the clearance the aircraft is flying, from the ground before departure to the ground after arrival
         view aircraftClearanceStates : StateTransitionView {
             expose AircraftStates::AircraftClearanceStates::**;
         }
@@ -186,8 +186,8 @@ package MyViews {
         // ---- Behavior: the Case C Conflict Resolve sequence in nas_sequence_case_c.sysml (D-035; draft) ----
 
         // placement: body
-        // caption: Case C Conflict Resolve: the exchanges when ATC decision support scores the options with the airline's shared data
-        // note: The atcDecisionSupport lifeline is ATC's decision support, the En Route Decision Support Tool (EDST; FAA JO 7110.65BB, para. 13-1-1). EDST raises the conflict alert today; scoring the resolution options with the airline's shared data is the proposed improvement.
+        // caption: The exchanges in Case C, when ATC decision support scores the options with the airline's shared data
+        // note: The atcDecisionSupport lifeline is ATC's decision support, the En Route Decision Support Tool (EDST). EDST raises the conflict alert today; scoring the resolution options with the airline's shared data is the proposed improvement.
         view caseCConflictResolve : SequenceView {
             expose CaseCConflictResolve::CaseCConflictResolveSequence::**;
         }

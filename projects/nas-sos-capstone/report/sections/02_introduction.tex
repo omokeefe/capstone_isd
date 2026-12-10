@@ -2,32 +2,18 @@
 \section{Introduction}
 \label{sec:introduction}
 
-\plantodo{S1}{Briefly state the subject, purpose, and scope of the report: the NAS modeled as a System of Systems, centered on how operational intent propagates from enterprise objectives to aircraft trajectory/behavior.}
-
 This project builds a reference MBSE architecture for how airspace intent is managed across the National Airspace System (NAS). The architecture spans the organizations that define and enforce rules, the domains that manage airspace resources, the systems that support flight operations, and the onboard systems that turn intent into an executable trajectory and guidance behavior.
 
-\textcite{delaurentis2005sosTransportation} states the problem as follows:
+Airlines invest significant time and money in operational plans that maximize revenue. On the day of operation, unpredictable events -- bad weather, aircraft malfunctions, crew absenteeism, other users' deviations -- can substantially alter that plan and the revenue objectives behind it~\cite{castro2013aoccMasThesis}. To manage this, airlines maintain an Airline Operations Control Center (AOCC), a department of specialists in disruption management across aircraft, crew, and passenger recovery. The AOCC monitors operations and makes real-time decisions -- re-routing flights, rescheduling crews, rebooking passengers -- intended to limit the effect of a disruption on the airline's schedule and revenue. Air traffic control has a counterpart for flows, but not for single flights. The FAA's Command Center and its traffic management units shape demand across many flights, and through the Collaborative Trajectory Options Program (CTOP) the airline's route preferences and their relative cost are taken into account before departure~\cite{kulkarni2019ctopSlotSubstitution}. No counterpart weighs the airline's costs when a sector controller changes one flight's trajectory in cruise.
 
-\begin{quote}
-``Problems of significant complexity are facing decision-makers within government and industry, and the moniker of `system-of-systems' (heretofore shortened to SoS) is increasingly being applied to problems of this type. Effective system analysis for decision-support quickly becomes unmanageable in this context, with multiple, heterogeneous, distributed systems involved and couched in networks at multiple levels. The situation is exacerbated by the fact that most organizations (and their processes) remain in the `stovepipe' mode -- their people and tools are configured to study within narrow bins with little or no analysis across those bins. Current frames of reference, thought processes, analysis, and design methods are not complete for these SoS problems ... A holistic framework is needed that enables decision makers to discern whether related infrastructure, policy, and/or technology considerations together are good, bad (or indifferent) over time.''
-\end{quote}
+This report explores the value tradeoffs aviation stakeholders experience when a disruption occurs and the recovery decision is made with more or less information. A dispatcher or AOCC team member making a decision is often focused on its immediate effect -- for example, minimizing delay for one flight -- without visibility into what it means for the airline's wider operation or for the NAS as a whole. In this view, the aircraft is the top-level system of interest being considered. The cost models in use today are over simplifications that capture the factors easiest to quantify, such as fuel and crew cost. Factors that are harder to quantify -- maintenance cost, passenger satisfaction, dispatcher and controller workload, environmental impact -- are more often left out. The result can be congestion in particular airspace sectors, missed opportunities for more efficient routing, lower profit, and/or customer dissatisfaction. By modeling the NAS as a system of systems and tracing how operational intent propagates through it, the project aims to identify ways to improve these decisions and reduce the cost of disruptions to the air transportation system, thereby increasing the value realized by stakeholders.
 
-The statement dates from 2005, but still describes the NAS today. The NAS is a system of systems, and the decisions its stakeholders make have consequences for the safety, efficiency, and sustainability of air transportation.
-
-Airlines invest significant time and money in operational plans that maximize revenue. On the day of operation, unpredictable events -- bad weather, aircraft malfunctions, crew absenteeism -- can substantially alter that plan and the revenue objectives behind it~\cite{castro2013aoccMasThesis}. To manage this, airlines maintain an Airline Operations Control Center (AOCC), a department of specialists in disruption management across aircraft, crew, and passenger recovery. The AOCC monitors operations and makes real-time decisions -- re-routing flights, rescheduling crews, rebooking passengers -- intended to limit the effect of a disruption on the airline's schedule and revenue.
-
-The literature does not converge on one standard definition of the ``cost'' the AOCC is minimizing, and the values it does quantify do not always hold up under scrutiny. The optimization literature commonly models delay cost as a linear function of delay minutes, but \textcite{hu2024disruptionOptReview} note that this is inconsistent with airline practice, where delay cost is a nonlinear function of delay time, and that, faced with this complexity, airlines tend to put the speed of a recovery decision ahead of the mathematical optimality of the solution. The same preference for fast, tractable decisions shows up in how the work is structured. A review of the aircraft recovery problem finds that studies -- and, by extension, the AOCC processes they model -- rarely minimize delay, cancellations, and aircraft swaps together. They treat aircraft, crew, and passenger recovery as separable sub-problems, solved in sequence and handed off in turn~\cite{santana2023arpReview}. Each stage can produce a solution that is locally optimal yet globally suboptimal, or even infeasible, once the next stage's constraints are applied. This is a documented instance of the myopic-optimization pattern this capstone investigates.
-
-The pattern is visible even in work that improves on the status quo. The predictive turnaround-buffer allocation model of \textcite{kontodimou2026turnaroundBuffer} achieves a 37.1\% reduction in propagated delay relative to a zero-buffer baseline, but it reaches that result by holding aircraft routing, fleet assignment, crew duty, maintenance, and passenger connectivity fixed as upstream constraints, outside the optimization. The gain is real within that scope. The framing also shows the risk this capstone is concerned with: a locally optimized decision layer can report a strong local benefit while passing tradeoffs to adjacent decision layers that its own cost model does not measure. The same pattern appears on the human side of the AOCC. \textcite{dispatcherWorkload2025} document that when dispatcher workload exceeds capacity, dispatchers ``may resort to conservative approaches, which can have financial implications for airlines'' -- a workload-driven cost that rarely appears in the delay, cancellation, and swap cost models discussed above. \textcite{hassanDisruptionReview} frame this more broadly as a persistent gap between the disruption-management optimization literature and AOCC practice.
-
-This report explores the value tradeoffs aviation stakeholders experience when a disruption occurs and the recovery decision is made with more or less myopia. A dispatcher or AOCC team member making a decision is often focused on its immediate effect -- for example, minimizing delay for one flight -- without visibility into what it means for the airline's wider operation or for the NAS as a whole. In this view, the aircraft is the top-level system of interest being considered. The cost models in use today are over simplifications that capture the factors easiest to quantify, such as fuel and crew cost. Factors that are harder to quantify -- maintenance cost, passenger satisfaction, dispatcher and controller workload, environmental impact -- are more often left out. The result can be congestion in particular airspace sectors, missed opportunities for more efficient routing, or lower profit driven by customer dissatisfaction. By modeling the NAS as a system of systems and tracing how operational intent propagates through it, the project aims to identify ways to improve these decisions and reduce the cost of disruptions to the air transportation system.
-
-Two claims are central to the project. The first, explored by experiment, is that replacing a low-fidelity rule of thumb with a higher-fidelity model fed by accurate aircraft performance and informed of the broader state of the airspace can and will mitigate disruptions better, as measured against the stakeholder objectives the study keeps (Section~\ref{sec:scope}). The second, shown by modeling, is that an MBSE architecture can locate that interface, name who owns the decision and the data, state the unmet requirement, and lets the scoring model's fidelity be swapped (conceptual, nominal mass, actual mass) with the structure unchanged. As such, the model contributes as a traceable representation of how strategic objectives become executable aircraft behavior.
+Two claims are central to the project. The first, explored by experiment, is that replacing a low-fidelity rule of thumb with a higher-fidelity model fed by accurate aircraft performance and informed of the broader state of the airspace can mitigate disruptions better, as measured against the stakeholder objectives the study keeps (Section~\ref{sec:scope}). The second, shown by modeling, is that an MBSE architecture can locate that interface, name who owns the decision and the data, state the unmet requirement, and lets the scoring model's fidelity be swapped (conceptual, nominal mass, actual mass) with the structure unchanged. As such, the model contributes as a traceable representation of how strategic objectives become executable aircraft behavior.
 
 \subsection{Overview of the Project}
 \label{sec:overview}
 
-In the NAS, operational decisions are made by independent actors, each of which may or may not account for the effect on the others. Those actors include regulatory agencies, air traffic service providers, airport operators, airline operations centers, maintenance (MRO) suppliers, flight crews, passengers, and the aircraft systems themselves. Substantial architectural work exists within individual domains, but the relationships and information flows between domains are often incompletely represented.
+In the NAS, operational decisions are made by independent actors, each of which may or may not account for the effect on the others. Those actors include regulatory agencies, air traffic service providers, airport operators, airline operations centers, maintenance (MRO) suppliers, flight crews, passengers, and the aircraft systems themselves. Substantial architectural work exists within individual domains, but the relationships and information flows between domains are often incompletely represented. 
 
 Existing models frequently focus on one actor or one problem, and show one or more of the following limitations:
 \begin{itemize}
@@ -56,11 +42,11 @@ The literature focused on day-of operations explored how airlines and airports c
 
 Very few of the sources utilized a systems engineering approach to model the problem space and the relationships between the various actors and systems. \cite{liu2025mbseAtmSmt} developed a model of the NAS using MBSE to represent the various actors and systems, but it did not focus on the propagation of intent through the system and did not publish their models publicly. 
 
-The EU Greener Air Traffic Operations (GREAT) project \cite{great2021d51avionicsArch} developed a model of the NAS using MBSE to represent the various actors and systems, which was the most comprehensive found. On page 37 the authors explore the modifications made to a flight throughout the cruise phase and how those are communicated and coordinated between the various actors and systems. However, the GREAT project did not address the value of detailed state information and the effect of that information on decision-making and trajectory execution.
+The EU Greener Air Traffic Operations (GREAT) project \cite{great2021d51avionicsArch} developed a model of the NAS using MBSE to represent the various actors and systems, which was the most comprehensive found. The authors explore the modifications made to a flight throughout the cruise phase and how those are communicated and coordinated between the various actors and systems. However, the GREAT project did not address the value of detailed state information and the effect of that information on decision-making and trajectory execution.
 
  The lack of modelling is a gap in the existing research, which this capstone addresses by developing a System-of-Systems architecture that explicitly models the propagation of intent through the NAS, from enterprise objectives and airspace management decisions to flight deck decision-making and aircraft trajectory execution.
 
-The gap represented by the lack of information exchange and the effect of that information on decision-making and trajectory execution is addressed by the experiment, which evaluates the effect of providing additional information to the ATC sector controller on the resulting trajectory and its associated costs. \cite{coppenbarger1999climbPrediction} measured what airline-supplied weight does for climb prediction. Much work has explored the potential value of the Extended Projected Profile (EPP), which will provide for downlink of the flight management system's (FMS) predicted profile, but it has not been widely implemented and it does not provide for what-iffing. 
+The gap represented by the lack of information exchange and the effect of that information on decision-making and trajectory execution is addressed by the experiment, which evaluates the effect of providing additional information to the ATC sector controller on the resulting trajectory and its associated costs. \cite{coppenbarger1999climbPrediction} measured what airline-supplied weight does for climb prediction. Much work has explored the potential value of the Extended Projected Profile (EPP), which will provide for downlink of the flight management system's (FMS) predicted profile, but it has not been widely implemented and it only enables an understanding of the present, planned trajectory. Conflict resolution involves assessing tactical modifications to planned trajectories that the EPP system cannot support without on-board modifications to the FMS entries, which are time consuming and require expensive technologies to be installed on the aircraft. 
 
 Furthermore, the experiment explores the impact of how the controller defines optimality when resolving a conflict between two aircraft. This project bridges these gaps by: 
 \begin{itemize}
@@ -69,7 +55,7 @@ Furthermore, the experiment explores the impact of how the controller defines op
     \item swapping the scoring model's fidelity under a fixed architecture and measuring its impact, which is the MBSE claim.
 \end{itemize}
 
-In the moments when the conflicts arise and disruption management must occur, today's controllers have type, level, speed and route, but not the aircraft's performance. \cite{schultz2012adaptiveClimb} describes how weight and speed intent ``are considered competitive parameters by airlines and are not available for use''. As such, the what-iffing aspect of the additional interfaces must be executed carefully and with security in mind.
+In the moments when the conflicts arise and disruption management must occur, today's controllers have type, level, speed and near-term trajectories, but not the aircraft's performance. \cite{schultz2012adaptiveClimb} describes how weight and speed intent ``are considered competitive parameters by airlines and are not available for use''. As such, the what-iffing aspect of the additional interfaces must be executed carefully and with security in mind.
 
 \cite{rantanen2012conflictManeuvers} describes how this lack of information leads to simplified solutions, where controllers ``use more predetermined rules'', leading to 23 of 36 level-crossing cases resolved by a descent. This simplification is further supported by the findings of \cite{kirwan2001coraStrategies}, whos investigations determined that controllers ``leave the aircraft in steady state alone,  and by \cite{fothergill2013resolutionHeuristics} who quoted one controller as stating there's ``No point asking aircraft to climb if they come back and say they can't''. 
 
@@ -79,7 +65,7 @@ In the moments when the conflicts arise and disruption management must occur, to
 \subsection{Stakeholders and Study Boundary}
 \label{sec:stakeholders-summary}
 
-Informed by the literature survey and 16 years of experience in the aviation industry, a broad set of candidate stakeholders was identified with a PESTLE analysis (Section~\ref{sec:stakeholders}). Four are kept: operators (the airline and its operations center), air traffic control, the airport authority, and the flight crew. The ommitted stakeholders supply rules, equipment, demand, and expectations to the decision but do not make it or execute it. As such, the governments and standards organizations, aircraft and engine manufacturers, passengers, and environmental and societal organizations are not explicitly modelled. Section~\ref{sec:system-model} gives the full stakeholder analysis (Section~\ref{sec:stakeholders}), the reason for each choice (Section~\ref{sec:scope}), and the resulting System of Interest (Section~\ref{sec:soi}).
+Informed by the literature survey and 16 years of experience in the aviation industry, a broad set of candidate stakeholders was identified with a PESTLE analysis (Section~\ref{sec:stakeholders}). Four are kept in the study, which are operators (the airline and its operations center), air traffic control, the airport authority, and the flight crew. The ommitted stakeholders supply rules, equipment, demand, and expectations to the decision but do not make it or execute it. As such, the governments and standards organizations, aircraft and engine manufacturers, passengers, and environmental and societal organizations are not explicitly modelled. Section~\ref{sec:system-model} gives the full stakeholder analysis (Section~\ref{sec:stakeholders}), the reason for each choice (Section~\ref{sec:scope}), and the resulting System of Interest (Section~\ref{sec:soi}).
 
 The study examines one tactical decision, the resolution of a conflict between aircraft in cruise, and keeps only the stakeholders and objectives that bear on it. Six objectives are kept: safety, efficiency, environmental impact, schedule reliability, cost, and workload. Throughput and capacity are left for another study, and the phases before departure enter only as the conditions the studied decision inherits. 
 
@@ -91,7 +77,7 @@ The project delivers the eight items of Table~\ref{tab:deliverables}.
 \small
 \caption{Project deliverables.}
 \label{tab:deliverables}
-\begin{tabular}{@{}p{3.6cm}p{7.6cm}p{3.6cm}@{}}
+\begin{tabular}{@{}p{3.6cm}p{7.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
 \toprule
 Deliverable & What it shows & Where in this report \\
 \midrule
@@ -99,64 +85,11 @@ Context diagram & The systems kept in the System of Interest, the actors at its 
 Block definition diagrams & The NAS broken down into domains and constituent systems & Appendix~\ref{app:architecture} \\
 Internal block diagrams & The parts inside the aircraft and inside airspace management, and the links among them & Section~\ref{sec:architecture-results} \\
 Activity diagrams & One nominal flight from gate to gate, and the place of the conflict within it & Section~\ref{sec:conops-results} \\
-Requirements & Stakeholder requirements, system requirements and constituent-system requirements, each traced to the tier above & Section~\ref{sec:requirements}; Appendix~\ref{app:requirements} \\
-Experiment & One conflict resolved four ways and scored for the aircraft, the airline, the sector and the system & Sections~\ref{sec:experiment} and~\ref{sec:experiment-results} \\
-Traceability chain & One thread from the airline's cost objective through the requirements and the airline-to-ATC interface to the experiment's outcome table & Section~\ref{sec:model-gap}; Appendix~\ref{app:thread-trace} \\
-Gap analysis & The requirements that today's NAS does not meet, and what the experiment measures for each & Sections~\ref{sec:model-gap} and~\ref{sec:results} \\
+Requirements & Stakeholder requirements, system requirements and constituent-system requirements, each traced to the tier above & Section~\ref{sec:requirements}\newline Appendix~\ref{app:requirements} \\
+Experiment & One conflict resolved four ways and scored for the aircraft, the airline, the sector and the system & Section~\ref{sec:experiment}\newline Section~\ref{sec:experiment-results} \\
+Traceability chain & One thread from the airline's cost objective through the requirements and the airline-to-ATC interface to the experiment's outcome table & Section~\ref{sec:model-gap}\newline Appendix~\ref{app:thread-trace} \\
+Gap analysis & The requirements that today's NAS does not meet, and what the experiment measures for each & Section~\ref{sec:model-gap}\newline Section~\ref{sec:results} \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\subsection{Project Timing}
-\label{sec:timing}
-The plan established at the project's inception is presented in Table~\ref{tab:project-timing} for reference, with the status of each item: not started, draft, complete, or will not implement.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Project milestones and verification methods of the original plan, with the status of each.}
-\label{tab:project-timing}
-\begin{tabular}{|p{0.15\textwidth}|p{0.15\textwidth}|p{0.12\textwidth}|p{0.11\textwidth}|p{0.17\textwidth}|p{0.11\textwidth}|}
-\hline
-\textbf{Project Milestone} & \textbf{Deliverable} & \textbf{Lead/Team Member} & \textbf{Expected Completion Date} & \textbf{Target Metric/Verification Method} & \textbf{Status} \\
-\hline
-Literature Review & Annotated bibliography & Owen & 9/7/2026 & 10--20 papers categorized & Draft \\
-\hline
-PESTLE Analysis \& Systems-of-Interest Definition & Context diagram, text-based documentation & Owen & 9/10/2026 & Review & Complete \\
-\hline
-Systems-of-Interest Definition & Text-based documentation & Owen & 9/15/2026 & Clear boundaries and exclusions & Complete \\
-\hline
-Operational Scenarios & ConOps document & Owen & 9/22/2026 & 1--3 representative scenarios & Draft \\
-\hline
-Draft Architecture & BDDs and package structure & Owen & 10/1/2026 & All domains represented & Complete \\
-\hline
-Interface Definition & Interface Control Document & Owen & 10/12/2026 & All interfaces identified & Draft \\
-\hline
-Internal Block Diagrams & IBDs & Owen & 10/17/2026 & Critical interfaces connected & Draft \\
-\hline
-Requirements Definition & Requirements model & Owen & 10/20/2026 & Trace to stakeholders & Draft \\
-\hline
-Measures of Effectiveness & MOE/MOP hierarchy & Owen & 10/25/2026 & Quantifiable metrics defined & Complete \\
-\hline
-Requirement Traceability & Requirements matrix & Owen & 10/29/2026 & Complete allocation & Draft \\
-\hline
-Activity Diagrams & Operational activities & Owen & 11/3/2026 & Scenario walkthrough & Draft \\
-\hline
-Sequence Diagrams & Information exchanges & Owen & 11/8/2026 & Message completeness & Draft \\
-\hline
-State Machines & State behavior of key entities & Owen & 11/13/2026 & Executable state logic & Will not implement \\
-\hline
-Authority \& Responsibility Models & RACII (Responsible, Accountable, Consulted, Informed) & Owen & 11/17/2026 & All decisions assigned & Will not implement \\
-\hline
-Optimization Prototype & Working code & Owen & 11/21/2026 & Unit test cases & Draft \\
-\hline
-Integration into MBSE Architecture & Traceability links & Owen & 11/24/2026 & End-to-end scenario & \\
-\hline
-Final Baseline \& Final Paper & Versioned model \& thesis/paper & Owen & 12/16/2026 & Draft & Not started \\
-\hline
-Paper Submittal & Thesis/paper & Owen & 12/20/2026 & Official submittal & Not started \\
-\hline
-\end{tabular}
-\end{table}
-
 \FloatBarrier

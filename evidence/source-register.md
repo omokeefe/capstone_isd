@@ -16,8 +16,8 @@ This file tracks references at two different depths — keep them straight:
 
 ## Processing Ledger
 
-**Last full sweep:** 2026-12-01 (two new files found and processed). Before that: 2026-11-05 (two new files); files between 2026-10-04 and 2026-10-11 were added and processed on their own
-**Files in `evidence/sources/` at last sweep:** 92 of 92 processed (2026-12-01). 90 of 90 at the 2026-11-05 sweep. Earlier: 73 of 73 at the 2026-10-04 sweep; 75, 81 and 88 after the 2026-10-09, 2026-10-10 and 2026-10-11 additions (the 2026-10-11 figure was first written as 87; the 2026-11-05 recount found 88)
+**Last full sweep:** 2026-12-07 (three new files found and processed). Before that: 2026-12-01 (two new files); 2026-11-05 (two new files); files between 2026-10-04 and 2026-10-11 were added and processed on their own
+**Files in `evidence/sources/` at last sweep:** 95 ledger rows, all processed (2026-12-07; 96 files on disk, see the 2026-12-07 flags). 92 of 92 at the 2026-12-01 sweep. 90 of 90 at the 2026-11-05 sweep. Earlier: 73 of 73 at the 2026-10-04 sweep; 75, 81 and 88 after the 2026-10-09, 2026-10-10 and 2026-10-11 additions (the 2026-10-11 figure was first written as 87; the 2026-11-05 recount found 88)
 
 **PDF highlight extraction (2026-10-09):** ran the extractor on the one file added today, `engility2014tasarAlaska`. 38 highlights (PDF pp. 3–12), no typed comments, no ink. Merged into its summary's `## Highlighted passages` section. The other PDFs were not re-run.
 
@@ -151,8 +151,20 @@ Rating scale (be honest — a register where everything is a 4 or 5 is not usefu
 | ModelingwithSysMLTutorial.pdf | `friedenthal2010modelingSysmlTutorial` (INCOSE 2010 tutorial slides; SysML v1, not v2) | 2 | [2 - friedenthal2010modelingSysmlTutorial.md](literature-notes/summaries/2%20-%20friedenthal2010modelingSysmlTutorial.md) | 2026-11-05 |
 | A_Framework_for_Modeling_Air_T.pdf | `viswanathan2010atcFeedbackFramework` (SAE paper 2009-01-3253, journal issue 2010; qualitative) | 4 | [4 - viswanathan2010atcFeedbackFramework.md](literature-notes/summaries/4%20-%20viswanathan2010atcFeedbackFramework.md) | 2026-12-01 |
 | Towards_a_functionally-formed_air_traffic_system-of-systems.pdf | `conway2005functionallyFormedSoS` (IEEE SMC 2005; position paper; found through Viswanathan's ref. 14) | 4 | [4 - conway2005functionallyFormedSoS.md](literature-notes/summaries/4%20-%20conway2005functionallyFormedSoS.md) | 2026-12-01 |
+| US_2021_Aviation_Climate_Action_Plan.pdf | `faa2021aviationClimateActionPlan` (U.S. Government / FAA policy; net-zero U.S. aviation GHG by 2050) | 5 | [5 - faa2021aviationClimateActionPlan.md](literature-notes/summaries/5%20-%20faa2021aviationClimateActionPlan.md) | 2026-12-07 |
+| ICAO_LTAG_REPORT ON THE FEASIBILITY OF A LONG-TERM ASPIRATIONAL GOAL_en.pdf | `icao2022ltagFeasibility` (ICAO CAEP feasibility report, main report only; not the adopted goal) | 4 | [4 - icao2022ltagFeasibility.md](literature-notes/summaries/4%20-%20icao2022ltagFeasibility.md) | 2026-12-07 |
+| EU_Destination2050_Report.pdf | `nlrseo2021destination2050` (NLR/SEO for five European industry associations; not EUROCONTROL or EU policy) | 4 | [4 - nlrseo2021destination2050.md](literature-notes/summaries/4%20-%20nlrseo2021destination2050.md) | 2026-12-07 |
+
+**Distribution as of 2026-12-07:** 18 x 5, 34 x 4, 23 x 3, 16 x 2, 3 x 1, 1 x 0 — 95 rows (the 2026-12-01 count plus `faa2021aviationClimateActionPlan` at 5, and `icao2022ltagFeasibility` and `nlrseo2021destination2050` at 4).
 
 **Distribution as of 2026-12-01:** 17 x 5, 32 x 4, 23 x 3, 16 x 2, 3 x 1, 1 x 0 — 92 rows (the 2026-11-05 count plus `viswanathan2010atcFeedbackFramework` and `conway2005functionallyFormedSoS`, both at 4).
+
+### Flags raised 2026-12-07 (3 files added by the owner)
+
+- **Net-zero sources for report Section 6.** Added to correct the results discussion's attribution of the 2050 net-zero goal to EUROCONTROL. The U.S. goal is set by the U.S. Government in `faa2021aviationClimateActionPlan` (rated 5), whose operations chapter calls for better information distribution so operators can fly more fuel-efficient cruise trajectories, which is the project's improvement. `icao2022ltagFeasibility` (4) gives the operations share of the 2050 reduction for international aviation (4/6/11% across three scenarios). `nlrseo2021destination2050` (4) gives the European ATM share (5-6%) and names vertical cruise inefficiency.
+- **Attribution cautions.** Destination 2050 is an industry roadmap (A4E, ACI EUROPE, ASD, CANSO, ERA), not EU or EUROCONTROL policy. The LTAG file is the feasibility study, not the adopted goal: the 41st Assembly's adoption needs its own source. The FAA plan gives no numeric operations share in the text.
+- **Second-hand figure.** The 6.1% 2018 excess gate-to-gate emissions figure is EUROCONTROL (2019) as cited by Destination 2050; get the EUROCONTROL report for a primary citation.
+- **File count not reconciled.** `evidence/sources/` holds 96 files besides `references.bib` (93 PDFs, 2 .xlsx, 1 .html) against 95 ledger rows; the one-file gap predates this sweep and was not traced. Nothing rated 0-1.
 
 ### Flags raised 2026-12-01 (2 files added by the owner)
 

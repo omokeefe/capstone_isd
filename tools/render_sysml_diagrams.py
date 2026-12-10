@@ -200,15 +200,17 @@ def figure_tex(view: dict, rendered: str) -> str:
     if note:
         note = tex_escape(note if note.endswith(".") else note + ".") + " "
         short = f"[{caption}]"
+    # Owner's 2026-12-09 print struck the view/source/render trailer from the captions;
+    # it is kept as a TeX comment so the provenance is still in the .tex.
     return "\n".join([
+        rf"% View {name}; source {view['source']}; rendered {rendered}.",
         r"\begin{figure}[!htbp]",
         r"\centering",
         # The PNGs carry no resolution, so pdfTeX assumes 72 dpi; a render 16,384 px wide
         # is then over TeX's largest length ("Dimension too large"). 300 dpi keeps it under.
         r"\pdfimageresolution=300",
         rf"\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{{sysml/diagram-{name}}}",
-        rf"\caption{short}{{{caption}. {note}View \texttt{{{tex_escape(name)}}}; source "
-        rf"\texttt{{{tex_escape(view['source'])}}}; rendered {rendered}.}}",
+        rf"\caption{short}{{{(caption + '. ' + note).rstrip()}}}",
         rf"\label{{fig:sysml-{name}}}",
         r"\end{figure}",
     ])

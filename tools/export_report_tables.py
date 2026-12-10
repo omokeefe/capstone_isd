@@ -81,7 +81,7 @@ def stakeholder_table() -> str:
     out = [header_note("knowledge/models/capstone_stakeholder_assessment.xlsx, sheet \"Stakeholder Assessment\""),
            GROUP % "3pt",
            rf"\begin{{longtable}}{{{spec}}}",
-           rf"\caption{{Stakeholder assessment: all {len(body)} candidate stakeholders, sorted by decision score (\texttt{{capstone\_stakeholder\_assessment.xlsx}}). Score is standalone importance (high 3, medium 2, low 1) plus trajectory-decision impact (yes 2, indirect 1, no 0); the workbook's other columns (MOPs, MOEs, rationale) are not shown.}}\label{{tab:stakeholder-assessment-excerpt}}\\",
+           rf"\caption{{Assessment of all {len(body)} candidate stakeholders, sorted by decision score (\texttt{{capstone\_stakeholder\_assessment.xlsx}}). Score is standalone importance (high 3, medium 2, low 1) plus trajectory-decision impact (yes 2, indirect 1, no 0); the workbook's other columns (MOPs, MOEs, rationale) are not shown.}}\label{{tab:stakeholder-assessment-excerpt}}\\",
            r"\toprule", hdr, r"\midrule", r"\endfirsthead",
            rf"\multicolumn{{{len(cols)}}}{{@{{}}l}}{{\textit{{Table \thetable{{}} continued}}}}\\", r"\toprule", hdr, r"\midrule", r"\endhead",
            r"\bottomrule", r"\endlastfoot"]
@@ -143,7 +143,7 @@ def decomposition_table() -> str:
     out = [header_note("projects/nas-sos-capstone/cameo_models/requirements_*.sysml"),
            GROUP % "4pt",
            rf"\begin{{longtable}}{{{spec}}}",
-           (rf"\caption{{Requirements decomposition: each stakeholder requirement, the system requirements that answer it, and the sub-system requirements (HLRs) that come from each. "
+           (rf"\caption{{Decomposition of each stakeholder requirement into the system requirements that answer it and the sub-system requirements (HLRs) that come from each. "
             rf"{len(sn)} stakeholder requirements, {len(slr)} system requirements ({n_in} in the study) and {len(hlr)} HLRs, from the SysML v2 model. "
             r"A requirement's text is given where it first appears; later appearances give its ID. Grey: out of study, with no HLR, the study's cut being made at the HLR tier. "
             r"\textsc{[background]}: held fixed as an input. \textsc{[improved]}: not done by today's NAS. \textsc{[goal]}: written with ``should''.}"
@@ -196,7 +196,7 @@ def objectives_table() -> str:
     out = [header_note("knowledge/models/stakeholder-objective-ontology.md and cameo_models/requirements_*.sysml"),
            GROUP % "3pt",
            rf"\begin{{longtable}}{{{spec}}}",
-           (rf"\caption{{Stakeholder objectives traced to requirements: each of the {len(rows)} objective rows of the stakeholder objective ontology, the stakeholder requirements that serve it "
+           (rf"\caption{{Each of the {len(rows)} objective rows of the stakeholder objective ontology, traced to the stakeholder requirements that serve it "
             r"(an airline requirement can serve another stakeholder's objective), and the system requirements and HLRs reached through those that are in the study or held as background.}"
             r"\label{tab:requirements-objectives}\\"),
            r"\toprule", hdr, r"\midrule", r"\endfirsthead",
@@ -265,7 +265,7 @@ def thread_table() -> str:
     spec = "@{}" + col("4.4cm") + col("5.0cm") + col("6.5cm") + "@{}"
     out = [header_note("cameo_models/requirements_*.sysml"),
            r"\begin{table}[htbp]", r"\centering", r"\footnotesize\setlength{\tabcolsep}{4pt}",
-           rf"\caption{{The study's thread: {THREAD_SN}, the system requirements that answer it and the sub-system requirements (HLRs) under them, from the SysML v2 model.}}",
+           rf"\caption{{The study's thread: {THREAD_SN}, the system requirements that answer it and the sub-system requirements (HLRs) under them.}}",
            r"\label{tab:thread-decomposition}",
            rf"\begin{{tabular}}{{{spec}}}", r"\toprule",
            r"\textbf{Stakeholder requirement} & \textbf{System requirement} & \textbf{Sub-system requirement} \\", r"\midrule"]
@@ -291,9 +291,9 @@ def improvement_caption(n: int) -> str:
         what, each, it = "the sub-system requirement (HLR)", "traced", "it is"
     else:
         what, each, it = f"the {n} sub-system requirements (HLRs)", "each traced", "each is"
-    return (rf"\caption{{The improvement: {what} that today's NAS does not meet, {each} to its system and stakeholder requirements and the objectives those serve, "
-            rf"with how {it} verified (the verification definition in \texttt{{nas\_verification.sysml}}). "
-            rf"The experiment's cases C and D, which receive the airline's share, are the means of meeting {'it' if n == 1 else 'them'}.}}")
+    # Owner's 2026-12-09 print: "The improvement:" and the verification-file and cases sentences struck.
+    return (rf"\caption{{{what[0].upper() + what[1:]} that today's NAS does not meet, {each} to its system and stakeholder requirements and the objectives those serve, "
+            rf"with how {it} verified.}}")
 
 
 def improvement_table() -> str:
