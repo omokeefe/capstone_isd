@@ -82,21 +82,54 @@ package NominalOpsActivity {
         merge chooseMerge;
 
         then action atcSelectAircraftAndManeuver {
-            doc /* Choose which aircraft moves and how. */
+            doc /* Choose which aircraft moves and how. After an "unable", choose again from
+             * the options left, without the one the crew refused. */
         }
         then action atcIssueResolutionClearance {
             doc /* Issue the instruction by voice or datalink. */
             out clearance : Clearance;
         }
         then action crewReadBackAndAccept {
-            doc /* The crew reads back and accepts, or says "unable". */
+            doc /* The crew reads back and accepts, or says "unable" (HLR-CRW-02; JO 7110.65BB
+             * 2-4-3). Only an accepted clearance becomes the aircraft's operational intent
+             * (AircraftStates, D-053). */
         }
-        then action crewExecuteManeuver {
-            doc /* The crew sets the new level or speed on the MCP or in the FMS. */
+        // The crew's answer (D-053). "Unable" sends the decision back to the controller,
+        // which costs a refused clearance and a second one: extra instructions, as the
+        // rationale of the HLR-CRW-02 trace in requirements_constituent_systems.sysml says.
+        then decide crewResponse;
+            succession crewAccepts first crewResponse then crewExecuteManeuver;
+            succession crewUnable first crewResponse then chooseMerge;
+
+        action crewExecuteManeuver {
+            doc /* The crew sets the new level or speed on the MCP or in the FMS: the accepted
+             * clearance becomes the operational intent (AmendedClearance, to
+             * onAmendedClearance). */
         }
         then action atcConfirmSeparation {
             doc /* The controller confirms separation from the radar picture. */
         }
+        // Cleared back, or kept (D-041, D-048, D-053). The aircraft keeps the new level when
+        // it burns less fuel per nautical mile there (cases C and D: AC2 at FL400, no second
+        // instruction); otherwise it is cleared back to its original flight plan (cases A
+        // and B).
+        then decide returnCheck;
+            succession clearedBack first returnCheck then atcIssueResumeClearance;
+            succession amendmentKept first returnCheck then returnMerge;
+
+        action atcIssueResumeClearance {
+            doc /* Clear the aircraft back to its original flight plan ("climb back to FL380",
+             * "resume own navigation"): the follow-up instruction the experiment counts. */
+        }
+        then action crewReadBackAndAcceptResume {
+            doc /* The crew reads back and accepts the resume clearance. */
+        }
+        then action crewExecuteResume {
+            doc /* The crew sets the planned level, route or speed again (ResumeClearance, to
+             * returningToPlannedTrajectory, then onPlannedTrajectory once rejoined). */
+        }
+        then returnMerge;
+        merge returnMerge;
         then done;
 
         bind clearance = atcIssueResolutionClearance.clearance;

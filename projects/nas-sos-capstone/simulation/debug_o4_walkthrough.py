@@ -198,7 +198,8 @@ def main() -> None:
     per_aircraft = {f: f"fuel {c.delta_fuel_kg:+.2f} kg, time {c.delta_time_min:+.2f} min, calls {c.instructions}+{c.follow_ups}" for f, c in score.per_aircraft.items()}
     show("8. The real code agrees", maneuver_cost_fuel_kg=real.delta_fuel_kg, feasible=score.feasible, **per_aircraft)
     # STOP 8 - experiment_scoring.maneuver_cost and score_option give the same numbers (asserted). Only AC2
-    # moves; the other three aircraft cost nothing. Calls: 1 now + 1 later (cleared back), as in Table 8.
+    # moves; the other three aircraft cost nothing. Calls: 1 now + 0 later, as in Table 8: AC2 keeps FL400, where it
+    # burns less fuel per NM (stay_at_new_level: if_better, D-041, D-048). Under "never" it would be 1+1 (cleared back).
     breakpoint()
 
     per_nm_old = ff_old["fuel_flow_kg_s"] * 3600 / tas_old

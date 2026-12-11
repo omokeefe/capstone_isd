@@ -117,8 +117,26 @@ Total airspace cost is that of the system of interest, and totals all costs expe
 
 \subsubsection{Case Considerations}
 
+For each case $k \in \{A, B, C, D\}$, the option is chosen via the decision process represented as:
+\[
+u_k^* = \arg\min_{u \in \mathcal{U}_k} \widehat{J}_k(u)
+\]
+where:
+\begin{itemize}
+    \item $\mathcal{U}_k$ is the set of options in Table~\ref{tab:options} considered permissible in case $k$,
+    \item $\widehat{J}_k$ is the estimated cost given that case's information,
+    \item $u_k^*$ is the selected option.
+\end{itemize}
 
-Case A applies its rule, one descent. Each automated case chooses, among the options it is allowed to offer, the option whose estimated total of Eq.~\ref{eq:ac-cost} over all aircraft, the airspace cost without workload, is lowest. Case B uses the type's nominal mass for every aircraft and values time at a typical cost index of 30 (22.7 kg/min). Cases C and D use each aircraft's actual mass and cost index. Case D also rejects an option that delays a flight with connections past its threshold. Whatever a case chooses is then scored at the actual masses, and that score is what the tables report.
+The cases change both terms. $\widehat{J}_k$ changes with the information each case is allowed (Table~\ref{tab:cases}), which adds performance sharing at different fidelities. $\mathcal{U}_k$ changes with what that information says about the aircraft and their present states. Because AC1 and AC2 are above FL350 and their climb performance is uncertain to Cases A and B, those cases are limited to descents and the other options that do not climb, $\mathcal{U}_A = \mathcal{U}_B = \{\mathrm{O1}, \mathrm{O2}, \mathrm{O5}, \ldots, \mathrm{O10}\}$. With the shared weight, the decision aid in Cases C and D can make the climb test of Section~\ref{sec:scoring-limits} at the aircraft's actual mass, so its permissible set also holds the climbs that pass it. With the shared delay margin, the decision aid in Case D can also see which options would delay a flight with connections past its threshold, and removes them from $\mathcal{U}_D$. In each case it is the information available that drives the change in $\mathcal{U}_k$.
+
+Each case's decider only has to make the best choice based on the information it has, within the rules it is allowed to apply; that is what $\widehat{J}_k$ represents. The experiment does not score a case by its own estimate. Each case's selected option is compared using the same reference cost $J_{\mathrm{ref}}$, the aircraft model of Section~\ref{sec:scoring-limits} at the actual masses and cost indices, evaluated at each of the boundaries above:
+\[
+J_{\mathrm{ref}}(u_A^*), \quad J_{\mathrm{ref}}(u_B^*), \quad J_{\mathrm{ref}}(u_C^*), \quad J_{\mathrm{ref}}(u_D^*)
+\]
+Of the two terms, the change in $\mathcal{U}_k$ matters most in this scenario. Much of the benefit is achieved by recovery of feasible decision space previously excluded by conservative heuristics (Section~\ref{sec:results}).
+
+In more detail, Case A applies its rule, one descent. Each automated case chooses, among the options it is allowed to offer, the option whose estimated total of Eq.~\ref{eq:ac-cost} over all aircraft, the airspace cost without workload, is lowest. Case B uses the type's nominal mass for every aircraft and values time at a typical cost index of 30 (22.7 kg/min). Cases C and D use each aircraft's actual mass and cost index. Case D also rejects an option that delays a flight with connections past its threshold. Whatever a case chooses is then scored at the actual masses, and that score is what the tables report.
 
 Schedule reliability enters as a step cost, as described by \cite{pilon2019udppMargins}, which occurs when a flight with connections is delayed past a given threshold. At the time threshold associated with missed connections, the flight incurs a cost $K$ on top of Eq.~\ref{eq:ac-cost}. No sourced value of $K$ is presently held, so the tables report whether the threshold is crossed, not a dollar figure.
 

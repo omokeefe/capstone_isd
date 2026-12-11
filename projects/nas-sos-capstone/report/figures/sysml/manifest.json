@@ -32,12 +32,12 @@
     "rendered": "2026-10-19"
   },
   "flyEnrouteActivity": {
-    "sha256": "d6fd56aa07d815484f83a68ae35661ae886b6bb44db5b8eb619747cf99813023",
-    "rendered": "2026-11-05"
+    "sha256": "a1d2f5de4338722f4f1f651158286659c6b2d9629304783c59b6fa55063d54b2",
+    "rendered": "2026-12-10"
   },
   "resolveConflictActivity": {
-    "sha256": "425928fe0e82b36c1d1671a5d1d19a61862aed09f13e068f2763f57487a34ea5",
-    "rendered": "2026-10-19"
+    "sha256": "eff57652f55618f5ac95a04a941a65403731419c0df17ab6b8217f605a98bfde",
+    "rendered": "2026-12-10"
   },
   "arriveActivity": {
     "sha256": "10a6157f7fdb51048a01a1f490bb48862370ef4de54d07a8f1a8013c1c3e35d5",
@@ -64,12 +64,12 @@
     "rendered": "2026-10-19"
   },
   "aircraftClearanceStates": {
-    "sha256": "e43cd11846f52c3e20bad8c85740e0dd43e141c4612b6be57f885fd6b2ef3c0b",
-    "rendered": "2026-11-05"
+    "sha256": "9f7750f4475f013a5c1e9a268a3f837d6bea9765d7d7ff34e6aefa8e1ad79813",
+    "rendered": "2026-12-10"
   },
   "caseCConflictResolve": {
-    "sha256": "f959cb044525d8e03fdf59f29ccff690c73ba0faf2214ea648121c439c8dffdd",
-    "rendered": "2026-11-05"
+    "sha256": "3100e5873f179558b8937191657240d4d394eb39a9315d34e301ce16ee336a83",
+    "rendered": "2026-12-10"
   },
   "analysisParametrics": {
     "sha256": "9fc9c55dbe5be738549185ce56d97dda94d8db42579fa991153097e3e6700990",

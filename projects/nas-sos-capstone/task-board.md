@@ -22,6 +22,8 @@ terse and current-state-only — narrative reasoning belongs in the daily
 - **Older diagram items, not re-checked since October.** No written reason for each context-diagram link; IBD links not evidence-graded; the nominal-flight activity has no swimlanes and placeholder sub-actions. Details in `knowledge/questions/open-questions.md`, "Diagram review" and "Nominal operations activity model".
 - **Sources.** Every file in `evidence/sources/` is registered. Confirm the GtWR document number before citing.
 
+- **2026-12-10 (D-053).** Case C sequence ends with AC2 keeping FL400; state machine separates plan / clearance / intent / trajectory with `keepingAmendedClearance`; `ResolveConflict` has the "unable" and cleared-back-or-kept branches. Next: l.183 done; owner decides the state machine caption, reviews the three views. See journal 2026-12-10.
+
 ## Blocked
 
 - None. The diagram renderer was blocked by Windows Smart App Control (not Java; confirmed 2026-11-24). The owner turned Smart App Control off on 11-24. All 19 views render, and the report is current with the model through D-052. See journal 2026-11-24.

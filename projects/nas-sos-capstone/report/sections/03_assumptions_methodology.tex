@@ -44,6 +44,37 @@ Step & 15288 technical process & Artifact in this project & Where \\
 \end{table}
 \FloatBarrier
 
+\subsection{Linking the Model to the Analysis}
+\label{sec:model-analysis-link}
+
+\aidraft{Drafted by Claude at the owner's request (2026-12-10), from the six files in Table~\ref{tab:model-analysis-chain}, the source-of-truth and conformance decisions in \texttt{decisions/decisions-log.md} (D-006, D-025, D-036), and the 2026-12-10 entry of \texttt{lessons-learned.md}. Restate in your own words. The test counts are from a run on 2026-12-10; rerun them on the day of submission.}
+
+The model is written as SysML v2 text, and the text is the source of truth. The diagrams, the requirements tables and the analysis code are derived from it, and where they disagree, the text is right. The aim was a model-centric environment in which the architecture, the requirements, the analysis software and the verification evidence stay synchronized. SysML v2 text does not provide that on its own. The analysis runs in Python, outside the modeling tool, so each link between the model and the code has to be held by something: a script that checks it, a file that is generated from the other, or a person. Six files carry the chain from the analysis the model declares to the requirement its result verifies (Table~\ref{tab:model-analysis-chain}). The Python mirrors the model and never adds to it: a new field is added to the model first, then to the Python.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\caption{The six files that link the SysML v2 model to the analysis, and what keeps each link in step.}
+\label{tab:model-analysis-chain}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{6.1cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+File & Role & What keeps the link \\
+\midrule
+\texttt{nas\_analysis.sysml} (model) & Declares the analysis: the fidelity levels, the maneuvers and resolution options, the performance share's data, and the three calculations the decision depends on, with fixed inputs and outputs (Figure~\ref{fig:sysml-analysisParametrics}) & The source of truth; checked by the modeling tool's validator \\
+\texttt{nas\_types.py} (code) & One Python class for each of the eleven model definitions the code reads or writes, with the same names, attributes and enumeration values; a class may hold fewer attributes than its definition, never more & The conformance test \\
+\texttt{test\_model\_conformance.py} (code) & Reads the \texttt{.sysml} text and fails when the Python or the scenario file uses a name the model does not define: a field, an enumeration value, a calculation's input or a scenario key (17 tests) & Run after every change to the model, and as the first step of every experiment run \\
+\texttt{experiment\_scoring.py} (code) & Realizes the analysis: each case chooses with its own information, and every choice is scored with one truth model (Section~\ref{sec:experiment-method}) & Its classes and methods are named after the model's definitions and calculations; the conformance test and 26 tests of its own \\
+\texttt{experiment\_results.sysml} (model, generated) & Returns the measured values to the model as SysML text: the option each case chose, its system fuel and its number of instructions & Written by \texttt{experiment\_scoring.py} on every run; never edited by hand \\
+\texttt{nas\_verification.sysml} (model) & Ties each experiment case to the requirement it verifies. Each case has two ordered steps, the conformance check and then the experiment, and slots for the measured values, the model's commit and whether the check passed & By hand: the slots are not linked to the generated results (Section~\ref{sec:conclusions-limitations}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+The conformance check is treated as a setup step of each verification case, not as a requirement of its own. It checks the test equipment, not the NAS, in the way a calibration check precedes a measurement. Because every experiment run starts with it, and the run stops if it fails, each result the report gives was produced by code whose names matched the model at the time of the run. What the check does not cover, and the links still held by hand, are listed with the limitations in Section~\ref{sec:conclusions-limitations}.
+% ---- end AI draft
+
 \subsection{Working Assumptions}
 \label{sec:assumptions}
 
@@ -64,7 +95,8 @@ The methodology is a model-based systems engineering approach that uses simulati
     \item the airline is capable and willing to report its aircraft performance (fuel, weight, thrust, drag and fuel flow) accurately;
     \item the controllers can communicate with the aircraft and the airline, and can issue instructions to the aircraft in a timely manner;
     \item the specific scenario presented in the experiment is representative of a larger set of scenarios that generalize to the NAS as a whole;
-    \item the complications introduced by sector boundaries can be ignored for the purposes of this study.
+    \item the complications introduced by sector boundaries can be ignored for the purposes of this study;
+    \item the analysis code computes what the model's analysis declares. The conformance check of Section~\ref{sec:model-analysis-link} confirms that the names agree, not that the meaning does (Section~\ref{sec:conclusions-limitations}). \aidraft{Bullet added by Claude, 2026-12-10.}
 \end{itemize}
 
 Each of these assumptions sits on a step of the study's thread (Table~\ref{tab:se-processes}). The aircraft models supply the truth model that scores every case in step 8 (Section~\ref{sec:scoring-limits}). Security, implementation and accurate reporting are assumptions about the interface chosen in step 7 (Section~\ref{sec:proposed-interface}), because the requirements it meets ask for the information to reach the party that decides, not for a means of protecting or checking it. Communication bound the use case of step 5, and the scenario's representativeness bounds what step 8 can claim.

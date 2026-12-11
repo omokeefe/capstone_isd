@@ -18,6 +18,39 @@ The complexity of the disparate systems, the non-centralized nature of their des
 MBSE and System of Systems modelling with Systems Engineering analysis methods provide a rigorous framework through which to consider, capture, critique, calibrate, and correct modern systems. It enables more rigorous critiques and advancing improvements more readily and in a way that is more concrete and verifiable.
 Rigorous analyses that consider stakeholders first and which provide for their inputs and adaptations are more likely to succeed in attaining stakeholder buy-in and support, and to be more effective in their implementation.
 
+\subsection{Limitations}
+\label{sec:conclusions-limitations}
+
+\paragraph{Who defines the NAS-level objective.} The experiment reports each option's cost at four boundaries and does not weight them against each other. The decision aid, however, has to pick one option, and it picks the one with the lowest total of Eq.~\ref{eq:ac-cost} over all aircraft in the sector: every aircraft's fuel counts the same, each aircraft's time is valued at its own operator's cost index, CO$_2$ enters only through fuel, with no price of its own, controller workload does not enter the choice, and missed connections enter only through Case D's threshold. That is one aggregation method among several, and the experiment effectively assumes its legitimacy. Who holds the authority to define a NAS-level objective function is not settled. The FAA, airline operators, passengers and environmental stakeholders may have fundamentally different perspectives on it. They may agree on the safety constraints while disagreeing about the distribution of costs: which operator's flight absorbs the maneuver, whether one flight's missed connections outweigh another's fuel, and what a tonne of CO$_2$ is worth. The model provides a mechanism for representing those relationships, as it holds the stakeholders, their objectives and the authority each holds over a decision (Section~\ref{sec:stakeholders}), but the experiment does not test how the choice changes under a different aggregation, or who would have the standing to approve one.
+
+\paragraph{Strength of the evidence for each measure.} The measures of effectiveness do not rest on equally strong evidence, and Table~\ref{tab:moe-evidence} grades each. The aircraft and system fuel figures come from a published performance model, with the simplifications listed in Section~\ref{sec:scoring-limits}. Airline cost is a rough approximation: it prices fuel at one rate, takes the cost index as the airline's cost of time, and holds the missed-connection cost $K$ as a symbol with no value. Controller workload is counted as clearances, which follow directly from the options, but the effort rating is the author's judgment, and neither has been validated with the controller community. Safety is treated as a constraint every chosen option meets, not as a quantity, and robustness and resilience are not studied quantitatively.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Strength of the evidence behind each measure of effectiveness.}
+\label{tab:moe-evidence}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Measure & How it is obtained & Strength of evidence \\
+\midrule
+Aircraft fuel and time & OpenAP point-mass model, Eq.~\ref{eq:ac-cost} & Moderate: published model, not compared with flight data or with the uncertainty of the model \\
+System fuel and CO$_2$ & Sum of aircraft fuel; 3.16 kg CO$_2$ per kg fuel & As for aircraft fuel; the conversion is standard \\
+Airline cost & Fuel price, cost index, CO$_2$ price; missed-connection step $K$ & Weak: rough approximation; $K$ not held \\
+Clearances & Count of instructions per option & Moderate: follows from the options; not validated with controllers \\
+Controller effort & Author's 1--3 rating & Weak: judgment, not validated with controllers \\
+Safety & Every chosen clearance flyable & Constraint, not measured \\
+Robustness, resilience & -- & Not studied \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What one scenario can show.} The experiment is one scenario, set up so that the shared information changes the controller's choice. It shows that the architecture can improve a decision. It cannot show how frequently or by how much the architecture will improve decisions across the NAS, which is the $p_{\text{change}}$ and $\Delta f$ of Eq.~\ref{eq:annual-savings}, or whether the decisions remain advantageous under uncertainty in the aircraft model, in the shared data, or in how the clearance is flown. The benefit estimate of Section~\ref{sec:impact} is accordingly a statement of order of magnitude at full adoption, not a forecast.
+
+\aidraft{Drafted by Claude at the owner's request (2026-12-10), from the files in Table~\ref{tab:model-analysis-chain} and the 2026-12-10 entry of \texttt{lessons-learned.md}. Restate in your own words, and check the drift sentence against your own experience of it.}
+\paragraph{How far the model and the analysis are kept in step.} The links between the model and the analysis (Section~\ref{sec:model-analysis-link}) are enforced only in part. The conformance test compares names. It fails when the Python uses a field, an enumeration value or a calculation input that the model does not define, but it does not check units, the physics, or whether the code computes what the model's calculation means. It also reads the model text with pattern matching rather than a SysML parser, which is enough for the flat definitions it checks and no more. Three links are held by hand, not by a check. The verification cases in \texttt{nas\_verification.sysml} have slots for the measured values and for the run's configuration (the model's commit and whether the conformance test passed), but the slots are not yet filled and are not linked to the generated \texttt{experiment\_results.sysml}, so the values the report gives (Table~\ref{tab:outcomes}) reach the requirements through the report, not through the model. The doc comments in the model that name the Python function realizing a definition are not checked by anything. Over the project, links held this way drifted out of step from time to time and had to be found and corrected by hand. SysML v2 text gives a model that can be compared, versioned and read by scripts, but it is not a model-centric environment by itself: keeping architecture, requirements, analysis and verification evidence synchronized needs a validated set of scripts that travels with the text model and checks every link. The scripts built here check the link the analysis depends on most, between the model's definitions and the code's names.
+% ---- end AI draft
+
 \subsection{Recommendations and Lessons Learned}
 \label{sec:conclusions-recommendations}
 

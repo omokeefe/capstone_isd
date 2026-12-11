@@ -6,6 +6,28 @@ supersedes it and link back with `[[decisions-log]]`-style references or a direc
 
 ---
 
+## D-053 — Four trajectory concepts kept apart in the state machine; a kept amendment is a state; the crew's "unable" is a branch; the Case C sequence ends with AC2 at FL400
+
+**Date:** 2026-12-10
+**Status:** active. Owner direction in session ("Let's update the diagram. I want to keep the context that acknowledges either or could occur despite the case c staying"; separate the original flight plan, current ATC clearance, accepted operational intent and actual aircraft trajectory; the missing "unable" path in `ResolveConflict` is "a material behavioral omission"). Brings the behavior model in line with D-041 and D-048. Model edits drafted by Claude; owner to review.
+
+**Decision:**
+
+1. **Four concepts, four model elements** (`nas_state_aircraft.sysml`). Original flight plan: `FlightOperations::FlightPlan`, unchanged by amendments. Current ATC clearance: `AirspaceManagement::Clearance` (events `AmendedClearance`, `ResumeClearance`). Accepted operational intent: new `AircraftStates::OperationalIntent` (the plan plus the clearances the crew accepted, as the FMS holds it). Actual trajectory: `AircraftState` over time (surveillance) and `Trajectory`. A state is how the accepted intent stands against the original plan; a clearance moves the state only when the crew accepts it.
+2. **New state `keepingAmendedClearance`**, entered from `onAmendedClearance` on the new event `AmendmentKept` (no clearance back; D-041's crew that asks to stay). It can be amended again, cleared back later, or arrive. Cost after the hold is reported there, not counted (D-041 item 4).
+3. **`ResolveConflict` gets two decisions** (`nas_activity_diagram-nominal_ops.sysml`). `crewResponse` after `crewReadBackAndAccept`: `crewAccepts` to `crewExecuteManeuver`, `crewUnable` back to `chooseMerge`, where the controller chooses again without the refused option (HLR-CRW-02). `returnCheck` after `atcConfirmSeparation`: `clearedBack` through three new actions (`atcIssueResumeClearance`, `crewReadBackAndAcceptResume`, `crewExecuteResume`), or `amendmentKept` straight to the end.
+4. **The Case C sequence ends at 'separation confirmed'**, with AC2 kept at FL400, matching `caseCInstructions = 1` in `results/experiment_results.sysml`. The four resume messages are removed from the drawing. The doc keeps the cleared-back ending (its messages and connections), says that cases A and B end that way, and says case C would end that way under `stay_at_new_level: never`.
+
+**Rationale:** the model drew a second instruction that the experiment no longer counts. Keeping the four concepts apart is the project's trajectory-intent chain at the aircraft's end: a clearance is not intent until accepted, and intent is not trajectory until flown. The "unable" branch is how today's NAS catches a clearance the aircraft cannot fly, which the study counts as extra instructions.
+
+**Alternatives considered:** reverse D-048 so case C is cleared back (rejected: changes Table 8, the verdicts and the report's figures three days before the final report); draw both endings as an alternative fragment (Syside draws none); route "unable" back to option generation rather than selection (not chosen: the options are already scored, and only the refused one drops out).
+
+**Evidence / source:** JO 7110.65BB 2-4-3 (read-back), HLR-CRW-02 and its rationale; D-041 (owner [SME] on crew behavior); FMS active flight plan as the holder of intent (owner [SME], 16 years in FMS).
+
+**Consequences:** `syside check` passes; conformance test 17 passed. Re-rendered: `aircraftClearanceStates`, `caseCConflictResolve`, `resolveConflictActivity`, `flyEnrouteActivity` changed; report compiles (94 pages, no undefined references). Comment in `simulation/debug_o4_walkthrough.py` STOP 8 corrected to 1+0. Not changed (owner's prose): `04_system_model.tex` line 183 still says the sequence runs "to the aircraft rejoining its plan"; the state machine's caption ("tracking the clearance the aircraft is flying") could name the accepted intent instead.
+
+---
+
 ## D-052 — A sector team inside ATC; traffic flow management off the abstracted diagrams; SLR-CLR-01 and SLR-INF-01 follow their HLRs
 
 **Date:** 2026-11-24
