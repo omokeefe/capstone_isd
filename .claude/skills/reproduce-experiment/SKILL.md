@@ -1,0 +1,6 @@
+---
+name: reproduce-experiment
+description: Reproduce the conflict-resolution experiment from the repository — set up the pinned Python environment, run the tests and the experiment pipeline, regenerate the results, scoring-matrix and scenario-definition tables, and check that they match the committed results. Use when asked to reproduce, rerun or verify the experiment or its tables, to check the report's results still match the code, or to set up the experiment on a new machine.
+---
+
+Follow `workflows/reproduce-experiment.md` exactly: make sure `.venv` exists with `projects/nas-sos-capstone/simulation/requirements.txt` installed, run the simulation tests, run `tools/run_experiment.py --no-render --no-compile` from the repo root, run any extra configurations the user asked for with `--no-sysml`, then run the workflow's `git diff --stat -I ...` check and report plainly whether the regenerated tables match the committed ones. Report each case's choice from the printed output. If a test fails (especially `test_model_conformance.py`) or a table differs in substance, stop and show the user what differs and why it might, rather than editing tests, tables or the scenario to make it match. Never commit the regenerated files unless asked. Render and compile only if the user asks or the workflow's step 6 applies, then log the run in today's journal.

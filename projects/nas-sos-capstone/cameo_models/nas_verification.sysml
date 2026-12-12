@@ -15,7 +15,8 @@ package NasVerification {
      * Constituent system requirements: one def for the improved HLR (HLR-OPS-05), and one
      * per means for the six HLRs whose means the experiment scores side by side
      * (HLR-ATC-04, HLR-ATC-05, HLR-ATC-06, HLR-ATC-08, HLR-ATC-10, HLR-ATC-11; ATC-10 and
-     * ATC-11 moved there 2026-11-08, D-042 and D-043; ATC-08 2026-11-10, D-046).
+     * ATC-11 moved there 2026-11-08, D-042 and D-043; ATC-08 2026-11-10, D-046), and one by
+     * inspection for HLR-ACF-05, the aircraft's state reaching the deciding party (D-054).
      * Each def names the experiment case that exercises it.
      *
      * VERIFICATION STATEMENTS (D-040; form set by the owner 2026-11-07). Every def that
@@ -37,6 +38,7 @@ package NasVerification {
     private import RequirementDefinitions::MeansOfAchievement;
     private import ConstituentSystemRequirements::AirspaceManagementRequirements::*;
     private import ConstituentSystemRequirements::FlightOperationsRequirements::*;
+    private import ConstituentSystemRequirements::AircraftSystemsRequirements::*;
 
     verification def VerifyByExperimentCase {
         doc /* Common shape: which case of the experiment is the procedure, which scenario
@@ -182,6 +184,23 @@ package NasVerification {
     // Case A will fail, because the airline does not share its performance information. Case B will fail, because the airline shares only the aircraft's weight, not its performance. Cases C and D will pass, because the airline shares both the aircraft's weight and performance information.
 
     verification performanceShareProvidedCaseC : VerifyPerformanceShareProvided { :>> experimentCase = "C"; }
+
+    // ---- The aircraft's state (D-054, 2026-12-12) ------------------------------------------
+    // HLR-ACF-05 is baseline: ADS-B Out already carries the aircraft's position, altitude and
+    // speed to ATC in every case; the airline's share adds its performance in cases C and D.
+    // Verified by inspection of the case design, not by a measure of the run.
+
+    verification def VerifyAircraftStateShared :> VerifyByExperimentCase {
+        doc /* HLR-ACF-05: Verify that the aircraft makes its current state available to the deciding party. */
+        objective {
+            doc /* By inspection, all cases: met if the aircraft's current state reaches the
+             * deciding party; by ADS-B Out position, altitude and speed in every case, and
+             * with the airline's share of its performance in cases C and D. */
+            verify aircraftStateShared;
+        }
+    }
+
+    verification aircraftStateSharedCaseC : VerifyAircraftStateShared { :>> experimentCase = "C"; }
 
     // ---- Means of achievement (D-022, 2026-10-11) ----------------------------------------
     // Five constituent system requirements can each be achieved four ways. The experiment

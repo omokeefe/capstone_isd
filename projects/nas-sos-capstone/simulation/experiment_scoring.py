@@ -355,30 +355,60 @@ def maneuver_cost(perf: PerformanceModel | None, sc: Scenario, ac: ScenarioFligh
     raise ValueError(f"unknown maneuver kind {kind!r}")
 
 
-def option_feasible_for_decider(sc: Scenario, opt: ResolutionOption, case: str, perf: PerformanceModel | None) -> tuple[bool, str]:
-    """Can this case offer this option, given what it knows?
-    
-    Must update if scenario changes provide for speed to resolve conflicts."""
+# Why an option is closed (appendix scoring matrix, 2026-12-12). Every exclusion falls in one class:
+PHYSICAL = "physical"        # the aircraft cannot fly it, or it cannot separate the pair
+SCENARIO = "scenario"        # flyable, but closed by the traffic or rules of this scenario
+INFORMATION = "information"  # the decider cannot confirm it with the information it has
+
+
+def scenario_constraint(sc: Scenario, opt: ResolutionOption) -> str | None:
+    """The scenario constraint that closes an option to every case, or None.
+
+    Occupied levels under the crossing and levels an aircraft may not pass through (D-047): limits
+    set by the traffic, not by what the decider knows or what the aircraft can fly."""
     g = sc.geometry
     for man in opt.maneuvers:
+        if man.kind != "altitude":
+            continue
         ac = sc.by_flight_number(man.flightNumber)
-        if man.kind == "altitude":
+        new_alt = ac.cruise.altitudeFt + man.deltaFt
+        if new_alt in g["blocked_levels_ft"] and not any(m.kind == ManeuverKind.slow for m in opt.maneuvers):
+            return f"FL{int(new_alt/100)} occupied under the crossing"
+        lo, hi = sorted((ac.cruise.altitudeFt, new_alt))
+        for lvl in g.get("no_transit_levels_ft", {}).get(ac.flightNumber, []):
+            if lo < lvl < hi:  # every case: a safety limit, not a matter of what the decider knows (D-047)
+                return f"{ac.flightNumber} cannot pass through FL{int(lvl/100)} (traffic in trail)"
+    return None
+
+
+def decider_exclusion(sc: Scenario, opt: ResolutionOption, case: str, perf: PerformanceModel | None) -> tuple[str, str] | None:
+    """Why this case cannot offer this option, given what it knows: (class, reason), or None if it can.
+
+    The class is SCENARIO, INFORMATION or PHYSICAL (cases C and D see a climb the aircraft
+    cannot hold, because they hold its weight). Must update if scenario changes provide for
+    speed to resolve conflicts."""
+    g = sc.geometry
+    why = scenario_constraint(sc, opt)
+    if why:
+        return SCENARIO, why
+    for man in opt.maneuvers:
+        ac = sc.by_flight_number(man.flightNumber)
+        if man.kind == "altitude" and man.deltaFt > 0:
             new_alt = ac.cruise.altitudeFt + man.deltaFt
-            if new_alt in g["blocked_levels_ft"] and not any(m.kind == ManeuverKind.slow for m in opt.maneuvers):
-                return False, f"FL{int(new_alt/100)} occupied under the crossing"
-            lo, hi = sorted((ac.cruise.altitudeFt, new_alt))
-            for lvl in g.get("no_transit_levels_ft", {}).get(ac.flightNumber, []):
-                if lo < lvl < hi:  # every case: a safety limit, not a matter of what the decider knows (D-047)
-                    return False, f"{ac.flightNumber} cannot pass through FL{int(lvl/100)} (traffic in trail)"
-            if man.deltaFt > 0:
-                if case in ("A", "B"):  # not given the share: no weight
-                    if ac.cruise.altitudeFt > g["climb_rule_ft"]:
-                        return False, f"climb not offered above FL{int(g['climb_rule_ft']/100)} without the weight"
-                elif perf is not None and not perf.can_hold_level(ac.performanceShare.grossWeightKg, ac.cruise.machNumber, new_alt, g.get("min_climb_rate_ft_min", 0.0)):
-                    return False, f"{ac.flightNumber} cannot hold FL{int(new_alt/100)} at its weight"
+            if case in ("A", "B"):  # not given the share: no weight
+                if ac.cruise.altitudeFt > g["climb_rule_ft"]:
+                    return INFORMATION, f"climb not offered above FL{int(g['climb_rule_ft']/100)} without the weight"
+            elif perf is not None and not perf.can_hold_level(ac.performanceShare.grossWeightKg, ac.cruise.machNumber, new_alt, g.get("min_climb_rate_ft_min", 0.0)):
+                return PHYSICAL, f"{ac.flightNumber} cannot hold FL{int(new_alt/100)} at its weight"
         if man.kind == "speed" and case == "A":
-            return False, "usable speed range unknown"
-    return True, ""
+            return INFORMATION, "usable speed range unknown"
+    return None
+
+
+def option_feasible_for_decider(sc: Scenario, opt: ResolutionOption, case: str, perf: PerformanceModel | None) -> tuple[bool, str]:
+    """Can this case offer this option, given what it knows? (``decider_exclusion`` without the class.)"""
+    excl = decider_exclusion(sc, opt, case, perf)
+    return (False, excl[1]) if excl else (True, "")
 
 
 def score_option(sc: Scenario, opt: ResolutionOption, perf: PerformanceModel | None, mass_of: dict[str, float]) -> OptionScore:
@@ -437,24 +467,8 @@ def decide(sc: Scenario, case: str, perf: PerformanceModel | None, scores_by_mas
     #TODO: I don't yet understand the len(opt.maneuvers) part.
     #TODO: Why is perf==None being handled only as instructions"""
     if case == "A":
-        # One descent clearance (rantanen2012conflictManeuvers). Tie-breaker: move the
-        # crossing aircraft with no in-trail traffic on its track first (owner 2026-10-29).
-        pair = sorted(sc.flights[:2], key=lambda a: a.flightNumber != sc.geometry["case_a_moves_first"])
-        for ac in pair:
-            for opt in sc.options:
-                man = opt.maneuver_for(ac.flightNumber)
-                if man and man.kind == "altitude" and man.deltaFt < 0 and len(opt.maneuvers) == 1:
-                    ok, why = option_feasible_for_decider(sc, opt, case, perf)
-                    if ok:
-                        return opt.optionId, f"rule: one descent; {ac.flightNumber} moved (no in-trail traffic on its track)"
-            # a descent blocked under the crossing: the combined option (descend + open a gap)
-            for opt in sc.options:
-                man = opt.maneuver_for(ac.flightNumber)
-                if man and man.kind == "altitude" and man.deltaFt < 0 and len(opt.maneuvers) > 1:
-                    ok, why = option_feasible_for_decider(sc, opt, case, perf)
-                    if ok:
-                        return opt.optionId, f"rule: one descent, gap opened; {ac.flightNumber} moved"
-        return None, "no descent available"
+        walk = case_a_walk(sc, perf)
+        return walk[-1][0], walk[-1][1]
 
     key = known_mass(case)
     best, best_cost, reason = None, math.inf, ""
@@ -463,6 +477,30 @@ def decide(sc: Scenario, case: str, perf: PerformanceModel | None, scores_by_mas
         if est < best_cost - 1e-9:
             best, best_cost, reason = oid, est, f"lowest estimated cost {est:.1f} ({'calls' if perf is None else 'kg fuel-equivalent'})"
     return best, reason
+
+
+def case_a_walk(sc: Scenario, perf: PerformanceModel | None) -> list[tuple[str | None, str]]:
+    """The options case A's rule looks at, in the order it looks, as (option id, outcome).
+
+    The last entry is the choice: (option id, reason), or (None, "no descent available"). Every
+    earlier entry is an option the rule considered and rejected, with the reason. Options never
+    listed were not considered by the rule, whether or not they were flyable (appendix scoring
+    matrix). One descent clearance (rantanen2012conflictManeuvers). Tie-breaker: move the
+    crossing aircraft with no in-trail traffic on its track first (owner 2026-10-29)."""
+    walk: list[tuple[str | None, str]] = []
+    pair = sorted(sc.flights[:2], key=lambda a: a.flightNumber != sc.geometry["case_a_moves_first"])
+    for ac in pair:
+        for single in (True, False):  # single descents first; a descent blocked under the crossing: the combined option (descend + open a gap)
+            for opt in sc.options:
+                man = opt.maneuver_for(ac.flightNumber)
+                if man and man.kind == "altitude" and man.deltaFt < 0 and (len(opt.maneuvers) == 1) == single:
+                    ok, why = option_feasible_for_decider(sc, opt, "A", perf)
+                    if ok:
+                        reason = (f"rule: one descent; {ac.flightNumber} moved (no in-trail traffic on its track)" if single
+                                  else f"rule: one descent, gap opened; {ac.flightNumber} moved")
+                        return walk + [(opt.optionId, reason)]
+                    walk.append((opt.optionId, why))
+    return walk + [(None, "no descent available")]
 
 
 def known_mass(case: str) -> str:
@@ -678,6 +716,140 @@ def write_level_check(res: dict[str, Any], tag: str) -> list[Path]:
     return [p_csv, p_tex]
 
 
+# --------------------------------------------------------------------------- scoring matrix (appendix)
+# Every option against the reference and the four cases, each cell classed (2026-12-12): closed by
+# physics, by the scenario, or by missing information; not considered by case A's rule; feasible
+# and not selected (with the case's own estimate); selected. Codes as printed in the report.
+CLASS_CODE = {PHYSICAL: "P", SCENARIO: "S", INFORMATION: "I"}
+
+
+def describe_option(sc: Scenario, opt: ResolutionOption) -> str:
+    """Plain words for an option's maneuvers, e.g. 'AC2 climbs 2,000 ft'."""
+    g = sc.geometry
+    parts = []
+    for m in opt.maneuvers:
+        if m.kind == "altitude":
+            parts.append(f"{m.flightNumber} {'climbs' if m.deltaFt > 0 else 'descends'} {abs(m.deltaFt):,} ft")
+        elif m.kind == "vector":
+            other = next(a.flightNumber for a in sc.flights[:2] if a.flightNumber != m.flightNumber)
+            parts.append(f"{m.flightNumber} turns behind {other} (+{g['vector_extra_nm']:g} NM)")
+        elif m.kind == "speed":
+            parts.append(f"{m.flightNumber} changes speed ({g['speed_change_mach']:+.2f} Mach)".replace("+", "$\\pm$"))
+        elif m.kind == "slow":
+            parts.append(f"{m.flightNumber} slows {g['slow_mach']:.2f} Mach")
+    return "; ".join(parts)
+
+
+def scoring_matrix_rows(res: dict[str, Any]) -> list[dict[str, Any]]:
+    """One row per option: the reference status (truth model plus scenario constraints) and, per case,
+    (status, reason, own estimate or None). Status is one of P, S, I (closed), N (not considered by
+    case A's rule), F (feasible, not selected), SEL (selected)."""
+    sc: Scenario = res["scenario"]
+    perf, scores, truth, cases = res["perf"], res["scores"], res["truth"], res["cases"]
+    walk = case_a_walk(sc, perf)
+    considered = {oid: why for oid, why in walk[:-1]}
+    rows = []
+    for opt in sc.options:
+        oid = opt.optionId
+        why = scenario_constraint(sc, opt)
+        if why:
+            ref = ("S", why, None)
+        elif not truth[oid].feasible:
+            ref = ("P", truth[oid].why, None)
+        else:
+            ref = ("F", "", _truth_impact(sc, truth[oid]))
+        calls = "--" if ref[0] == "P" else f"{truth[oid].total_instructions()}+{truth[oid].total_follow_ups()}"
+        row: dict[str, Any] = {"option": oid, "maneuver": describe_option(sc, opt), "calls": calls, "reference": ref}
+        for k in CASES:
+            chosen = cases[k]["option"]
+            excl = decider_exclusion(sc, opt, k, perf)
+            own = scores[known_mass(k)][oid]
+            if k == "A":
+                if oid == chosen:
+                    cell = ("SEL", cases[k]["reason"], None)
+                elif oid in considered:
+                    cls = excl[0] if excl else PHYSICAL
+                    cell = (CLASS_CODE[cls], "considered by the rule, rejected: " + considered[oid], None)
+                elif excl:
+                    cell = ("N", f"not considered by the rule; also closed ({CLASS_CODE[excl[0]]}): {excl[1]}", None)
+                else:
+                    cell = ("N", "not considered by the rule (not a single descent of the aircraft it moves)", None)
+            elif excl:
+                cell = (CLASS_CODE[excl[0]], excl[1], None)
+            elif not own.feasible:
+                cell = ("P", f"own model ({known_mass(k)} mass): {own.why}", None)
+            else:
+                est = case_estimate(sc, k, perf, own)
+                note = ""
+                if k == "D" and est >= 1e6:
+                    est -= 1e6
+                    note = "past a connection's delay margin"
+                if not truth[oid].feasible:
+                    note = (note + "; " if note else "") + "truth model: " + truth[oid].why
+                cell = ("SEL" if oid == chosen else "F", note, est)
+            row[k] = cell
+        rows.append(row)
+    return rows
+
+
+def write_scoring_matrix(res: dict[str, Any], tag: str) -> list[Path]:
+    """scoring_matrix_<tag>.csv and .tex: every option, the reference and each case (appendix)."""
+    sc: Scenario = res["scenario"]
+    rows = scoring_matrix_rows(res)
+    TABLE_DIR.mkdir(parents=True, exist_ok=True)
+    p_csv = TABLE_DIR / f"scoring_matrix_{tag}.csv"
+    with p_csv.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        head = ["option", "maneuver", "calls now+later", "reference status", "reference reason", "truth cost kg fuel-equiv"]
+        for k in CASES:
+            head += [f"case {k} status", f"case {k} reason", f"case {k} own estimate kg fuel-equiv"]
+        w.writerow(head)
+        for r in rows:
+            st, why, cost = r["reference"]
+            line = [r["option"], r["maneuver"].replace("$\\pm$", "+/-"), r["calls"], st, why, "" if cost is None else f"{cost:.1f}"]
+            for k in CASES:
+                st, why, cost = r[k]
+                line += [st, why, "" if cost is None else f"{cost:.1f}"]
+            w.writerow(line)
+
+    def tex(s: str) -> str:
+        return s.replace("+/-", "$\\pm$").replace("_", "\\_").replace("%", "\\%")
+
+    def cell(st: str, why: str, cost: float | None, ref: tuple[str, str, float | None] | None = None) -> str:
+        if st in ("F", "SEL"):
+            body = "--" if cost is None else f"{cost:.1f}"
+            if st == "SEL":
+                body = f"\\textbf{{{body}}} \\textbf{{(selected)}}" if cost is not None else "\\textbf{selected}"
+            return body + (f"; {tex(why)}" if why and cost is not None else "")
+        if st == "N":
+            if "; also closed (" not in why:
+                return "N"
+            also = why.split("; also closed (", 1)[1]  # e.g. "I): climb not offered ..."
+            return "N; also " + cell(also[0], also[4:], None, ref)
+        # a closed cell: the code alone where the reference already gives the same class and reason
+        if ref is not None and ref[0] == st and ref[1] and (ref[1] in why or why in ref[1]):
+            return st
+        return f"{st}: {tex(why)}"
+
+    lines = [
+        "% Generated by simulation/experiment_scoring.py; do not edit. Fidelity: " + res["fidelity"],
+        "% Scenario: " + sc.name + "; stay_at_new_level: " + str(sc.geometry.get("stay_at_new_level", "never")) + "; run " + dt.date.today().isoformat(),
+        r"\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.8cm}l>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}",
+        r"\toprule",
+        r"Option & Maneuver & Calls & Reference (truth model) & Case A & Case B & Case C & Case D \\",
+        r"\midrule",
+    ]
+    for r in rows:
+        st, why, cost = r["reference"]
+        ref_cell = f"Feasible; {cost:.1f}" if st == "F" else f"{st}: {tex(why)}"
+        cells = [cell(*r[k], ref=r["reference"]) for k in CASES]
+        lines.append(f"{r['option']} & {r['maneuver']} & {r['calls']} & {ref_cell} & " + " & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    p_tex = TABLE_DIR / f"scoring_matrix_{tag}.tex"
+    p_tex.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return [p_csv, p_tex]
+
+
 def write_results_sysml(res: dict[str, Any]) -> Path:
     """A small SysML v2 file holding the measured values, so the model carries the numbers."""
     sc: Scenario = res["scenario"]
@@ -718,6 +890,7 @@ VERDICT_DEFS = (
     "VerifyClearanceWithinCapability", "VerifyLowestImpactResolution", "VerifyInstructionsWithinWorkload",
     "VerifyPerformanceShareProvided", "VerifyPerformanceShareUsed", "VerifyFlyableClearanceByMeans",
     "VerifyLowestImpactByMeans", "VerifyWorkloadByMeans", "VerifyViableOptionsByMeans", "VerifyOptionImpactByMeans",
+    "VerifyAircraftStateShared",
 )
 
 
@@ -822,6 +995,10 @@ def verification_verdicts(res: dict[str, Any]) -> list[dict[str, str]]:
             add("VerifyPerformanceShareUsed", k, "met" if changed else "not met",
                 f"estimates differ from B on {len(changed)} options" + (f"; adds {', '.join(new)}" if new else "")
                 + f"; chose {ch} (B {chosen['B']})")
+        # HLR-ACF-05 (D-054), by inspection: ADS-B Out carries the aircraft's state to ATC in
+        # every case; cases C and D add the airline's share of its performance.
+        add("VerifyAircraftStateShared", k, "met",
+            "ADS-B Out plus the airline's share" if GIVEN_SHARE[k] else "ADS-B Out: position, altitude, speed")
     return rows
 
 
@@ -867,6 +1044,8 @@ def main(argv: list[str] | None = None) -> int:
         print("wrote", p.relative_to(PROJECT.parent.parent))
     if args.fidelity != "conceptual":
         print("wrote", write_verdicts(res, f"{sc.name}_{res['fidelity']}").relative_to(PROJECT.parent.parent))
+        for p in write_scoring_matrix(res, f"{sc.name}_{res['fidelity']}"):
+            print("wrote", p.relative_to(PROJECT.parent.parent))
     if not args.no_sysml:
         print("wrote", write_results_sysml(res).relative_to(PROJECT.parent.parent))
     return 0

@@ -12,6 +12,7 @@ VerifyViableOptionsByMeans,A,met,"4 options: O5, O6, O9, O10"
 VerifyOptionImpactByMeans,A,met,rule of thumb
 VerifyPerformanceShareProvided,A,not met,share for 0 of 4 aircraft
 VerifyPerformanceShareUsed,A,met,surveillance and flight plans (no share); the rule decides
+VerifyAircraftStateShared,A,met,"ADS-B Out: position, altitude, speed"
 VerifyPerformanceToDecidingParty,B,not met,"flyable climbs offered: none of O3, O4"
 VerifyCostOfTimeToDecidingParty,B,not run,needs the cost-index variation
 VerifyConnectionPriorityToDecidingParty,B,not exercised,case C's choice keeps every connection
@@ -25,6 +26,7 @@ VerifyViableOptionsByMeans,B,met,"4 options: O5, O6, O9, O10"
 VerifyOptionImpactByMeans,B,met,"decision support, nominal mass, typical cost index"
 VerifyPerformanceShareProvided,B,not met,share for 0 of 4 aircraft
 VerifyPerformanceShareUsed,B,met,nominal mass and typical cost index (no share)
+VerifyAircraftStateShared,B,met,"ADS-B Out: position, altitude, speed"
 VerifyPerformanceToDecidingParty,C,met,"flyable climbs offered: O3, O4 of O3, O4"
 VerifyCostOfTimeToDecidingParty,C,not run,needs the cost-index variation
 VerifyConnectionPriorityToDecidingParty,C,not exercised,case C's choice keeps every connection
@@ -38,6 +40,7 @@ VerifyViableOptionsByMeans,C,met,"6 options: O3, O4, O5, O6, O9, O10"
 VerifyOptionImpactByMeans,C,met,"decision support, shared mass and cost index"
 VerifyPerformanceShareProvided,C,met,share for 4 of 4 aircraft
 VerifyPerformanceShareUsed,C,met,"estimates differ from B on 3 options; adds O3, O4; chose O3 (B O10)"
+VerifyAircraftStateShared,C,met,ADS-B Out plus the airline's share
 VerifyPerformanceToDecidingParty,D,met,"flyable climbs offered: O3, O4 of O3, O4"
 VerifyCostOfTimeToDecidingParty,D,not run,needs the cost-index variation
 VerifyConnectionPriorityToDecidingParty,D,not exercised,case C's choice keeps every connection
@@ -51,3 +54,4 @@ VerifyViableOptionsByMeans,D,met,"6 options: O3, O4, O5, O6, O9, O10"
 VerifyOptionImpactByMeans,D,met,"as C, plus delay margin"
 VerifyPerformanceShareProvided,D,met,share for 4 of 4 aircraft
 VerifyPerformanceShareUsed,D,met,"estimates differ from B on 3 options; adds O3, O4; chose O3 (B O10)"
+VerifyAircraftStateShared,D,met,ADS-B Out plus the airline's share

@@ -1,0 +1,42 @@
+category,parameter,value,grade,basis
+Aircraft,"Type, all four aircraft",B39M (737 MAX 9),Assumption,"One type for simplicity (D-015); OpenAP model \cite{sun2020openap}, which borrows the MAX 8 drag polar"
+Aircraft,Nominal mass (case B's one weight per type),"67,000 kg",Assumption,"Mid-cruise: empty weight 45,000 kg, payload about 16,000 kg, fuel about 6,000 kg; one weight per type as in \cite{coppenbarger1999climbPrediction}"
+Aircraft,Mass spread,$\pm$6\% of nominal,Sourced,"Middle of the narrow-body take-off weight standard deviations, 4.5 to 7.1\% \cite{coppenbarger1999climbPrediction}"
+Aircraft,"Masses, AC1 / AC2","71,020 / 62,980 kg",Derived,Nominal $\times$ (1 $\pm$ spread): heavy and light
+Aircraft,"Masses, AC3 / AC4","67,000 / 67,000 kg",Assumption,Nominal mass
+Aircraft,"Cruise Mach, all four",0.80 (MMO 0.82),Assumption,Owner direction 2026-10-10; MMO from OpenAP's type data
+Aircraft,"True airspeed at FL380, Mach 0.80",459 kt,Derived,"ISA, still air"
+Aircraft,Cruise levels,"AC1, AC2 FL380; AC3, AC4 FL360",SME,"Westbound even levels, above FL350 so the climb rule binds cases A and B (D-013, D-014)"
+Aircraft,Routes and headings at the crossing,"AC1 KMCO--KLAX 281$^\circ$; AC2 KIAH--KDEN 324$^\circ$; AC3, AC4 KTPA--KLAX on AC1's track",Derived,Great-circle tracks through the crossing point
+Aircraft,Distance to go at the crossing,"AC1 1,069, AC2 584, AC3 1,000, AC4 1,030 NM",Derived,Great-circle distance from the crossing point; AC3 and AC4 placed on AC1's track
+Geometry,Sector and crossing point,"ZFW high altitude; 32.2 N, 97.2 W, about 42 NM southwest of DFW",Derived,Intersection of the two great-circle tracks
+Geometry,Crossing angle,43$^\circ$,Derived,Difference of the two headings
+Geometry,"Relative position, crossing pair","Both at FL380, each about 92 NM (12 min) from the crossing",Derived,True airspeed $\times$ time to crossing
+Geometry,In-trail spacing,"AC3 about 2 NM behind AC1's position on the same track, at FL360; AC4 in trail behind AC3",SME,Owner 2026-11-10 (D-047): too close for AC1 to descend through AC3's level
+Geometry,Levels occupied under the crossing,FL360,Derived,AC3 and AC4's level
+Timing,Time to crossing at the decision,12 min,Assumption,Within the 8 to 20 min look-ahead of the controller interview studies
+Timing,Maneuver hold at the new level or path,15 min,SME,Owner 2026-10-29: about 10 min is the bare minimum to clear AC3 and AC4; margin for radio delays
+Timing,Climb and descent rates,"Climb at the rate thrust allows, capped at 1,500 ft/min; descent 1,108 ft/min",Derived,Climb: OpenAP thrust and drag (D-024); descent: OpenAP WRAP typical constant-Mach descent rate
+Timing,Vector (turn behind),6 NM of extra track,Derived,"5 NM / cos 21.5$^\circ$ $\approx$ 5.4 NM delay along track at the 43$^\circ$ crossing, plus margin"
+Timing,"Slow-down for O9 (AC3, AC4)",0.04 Mach for 12 min,SME,Owner 2026-10-29: opens 3+ NM ahead of AC3
+Timing,Speed lever (O7),$\pm$0.04 Mach; cannot separate the pair,Assumption,"Built to fail, so the speed lever is shown and closed (D-014)"
+Airline objectives,Cost index,AC1 CI 60 = 45.36 kg/min; AC2 CI 10 = 7.56 kg/min; AC3 CI 10 = 7.56 kg/min; AC4 CI 30 = 22.68 kg/min,SME,"Boeing cost index, 1 CI = 100 lb/h = 0.756 kg/min (owner); fuel-equivalent form of \cite{mori2022massCruise}"
+Airline objectives,Cost index case B assumes,CI 30 = 22.68 kg/min,Assumption,Middle of the scenario's range (D-037)
+Airline objectives,Schedule on entry,AC1 +8 min; AC2 +0 min; AC3 -6 min; AC4 +0 min,Assumption,Positive is late; owner confirmed 2026-10-29
+Airline objectives,Connections,AC1 yes; AC2 no; AC3 no; AC4 no,Assumption,AC1 carries the connection pressure
+Airline objectives,Connection threshold,12 min late,SME,Arrival slots 10 to 15 min apart
+Airline objectives,Delay margin AC1's airline would share,4 min,Derived,Threshold less schedule on entry
+Performance constraints,Minimum residual climb at a level,150 ft/min,SME,Airline practice for turbulence margin; 100 ft/min defines the service ceiling \cite{faa2015ac61107b}
+Performance constraints,Residual climb at FL380 / FL400,AC1 181 / 8; AC2 489 / 322; nominal 330 / 160 ft/min,Derived,"OpenAP thrust less drag at Mach 0.80, ISA: AC1 cannot hold FL400, AC2 can"
+Performance constraints,Permitted altitude changes,"+2,000 ft, -2,000 ft, -4,000 ft",Sourced,"\cite{engility2014tasarAlaska}, p. 8"
+Performance constraints,Climb rule (cases A and B),No climb offered above FL350 without the weight,Sourced,"\cite{engility2014tasarAlaska}, p. 8"
+Performance constraints,Levels an aircraft may not pass through,AC1: FL360,SME,Owner 2026-11-10 (D-047)
+Performance constraints,Return to the planned level,Re-climb available: yes; stay at the new level: if better,Assumption,"A moved aircraft stays where it burns less fuel per NM, otherwise is cleared back (D-041, D-048)"
+Economic assumptions,Fuel price,2.50 USD/kg (about 7.60 USD/gal),SME,Owner: Jet-A seen at 4.80 to 8.47 USD/gal with airport markups
+Economic assumptions,Emissions conversion,3.16 kg CO$_2$ per kg fuel,Sourced,"\cite{icao2024icecMethodology}, p. 6"
+Economic assumptions,Carbon price,15 USD/t CO$_2$,Assumption,"CORSIA-style credit; trade-press range 10 to 22 USD/t, unsourced"
+Economic assumptions,Missed-connection cost,Not set; prohibitive in case D's estimate,Assumption,No source held; outcomes report yes or no
+Information availability,Case A (rule),"ADS-B Out state and flight plans; no weight, cost index or connections",Assumption,"Today's information; one descent, AC2 first \cite{rantanen2012conflictManeuvers}"
+Information availability,Case B (nominal model),"As A, plus the type's nominal mass (67,000 kg) and a typical cost index",Assumption,No airline share (D-019)
+Information availability,Case C (shared data),"As A, plus each flight's gross weight and cost index from its airline",Assumption,The airline's share (D-019)
+Information availability,Case D (shared data and connections),"As C, plus each flight's delay margin before connections are lost",Assumption,"The airline keeps its schedule, states one number"

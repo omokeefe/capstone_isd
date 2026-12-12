@@ -4,18 +4,11 @@
 \section{Appendices}
 \label{sec:appendices}
 
-\plantodo{S5, S7, S10, S11 (general)}{Use appendices for material too
-extensive for the main body or of interest to only some readers. Label each
-lettered (Appendix A, B, ...), and ensure every appendix is referenced from
-somewhere in the main body.}
-
-\subsection{Full Nominal-Flight ConOps}
+\subsection{Supporting Nominal-Flight Operational Models}
 \label{app:conops}
-\plantodo{S5}{Full strategic-planning through postflight/continuation
-activity breakdown (see main-body summary, Section~\ref{sec:conops-results}).
-The phase activity diagrams are placed below (Fly Enroute is in the body,
-Figure~\ref{fig:sysml-flyEnrouteActivity}); add the text that introduces them
-and cite each one from it.}
+The four supporting activity diagrams cover preparation for departure, departure, arrival and flight closeout, while the main body of the report covers the nominal operations and en-route activities, which are the focus of the optimization study. The diagrams are in SysML v2, rendered from the model text in \texttt{nas\_package\_my\_views.sysml} with Syside. Each diagram is a view defined in that file, and its caption names the view, the \texttt{.sysml} file that holds the content, and the date of the render. 
+
+Figure~\ref{fig:sysml-prepareForDepartureActivity} shows the preparation for departure activity, which includes pre-flight checks, passenger boarding, and aircraft systems initialization. Figure~\ref{fig:sysml-departActivity} illustrates the departure activity, encompassing taxiing, takeoff, and initial climb. Figure~\ref{fig:sysml-arriveActivity} depicts the arrival activity, including approach, landing, and taxiing to the gate. Finally, Figure~\ref{fig:sysml-closeOutFlightActivity} presents the flight closeout activity, which involves post-flight checks and disembarkation.
 
 \input{figures/sysml/fig-prepareForDepartureActivity}
 \input{figures/sysml/fig-departActivity}
@@ -24,7 +17,11 @@ and cite each one from it.}
 
 \subsection{Full Stakeholder Register}
 \label{app:stakeholders}
-\plantodo{S7}{Introduce the two tables below and cite each from the body: the stakeholder assessment (Table~\ref{tab:stakeholder-assessment-excerpt}) and the trace from each stakeholder objective to the requirements (Table~\ref{tab:requirements-objectives}).}
+
+The tables below reproduce the full stakeholder assessment and the full objectives sheet from the stakeholder workbook. The assessment sheet lists each stakeholder, its type, and its interest in the NAS. The objectives sheet lists each objective, its associated requirements, and its traceability to the system tier. 
+
+Each stakeholder was scored based on its stand-alone importance and its relevance to the decision studied, based on its ability to impact the flight trajectories. The scores were used to prioritize the stakeholders and their objectives in the analysis. They are a mechanism for determining which stakeholders warrant dedicated analysis within the study, but should not be interpreted as rankings of stakeholder importance to the NAS as a whole.
+
 
 % ---- Generated tables (tools/export_report_tables.py). Do not edit the .tex files in
 % figures/tables/: change the stakeholder workbook or the model and rerun the script.
@@ -39,7 +36,32 @@ and cite each one from it.}
 
 \subsection{Requirements Decomposition}
 \label{app:requirements}
-\plantodo{S7, S10}{Introduce the decomposition (Table~\ref{tab:requirements-decomposition}) and cite it from the body: how to read it, why out-of-study requirements stop at the system tier (D-031), and where the studied thread runs (SN-AIR-05 $\rightarrow$ SLR-INF-02 / SLR-CLR-13).}
+Table~\ref{tab:requirements-status} summarizes how far the requirements have been developed. Each row is a different measure of maturity, and the report uses each term only in the sense given here. A requirement is \emph{decomposed} when it has at least one requirement beneath it, and \emph{traced} when it is linked to the requirement or objective above it. It is \emph{allocated} when a constituent system is named to satisfy it, through a satisfy relation in the model. It is \emph{verified} when a verification definition has been applied to it and its verdict is met (Table~\ref{tab:verdict-legend}). A stakeholder requirement is \emph{validated} when the outcome shows that meeting the requirements beneath it addresses the stakeholder's actual need; this is judged against the outcome table (Table~\ref{tab:outcomes}), not by a verification definition.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Requirements status. An out-of-study requirement has been neither met nor rejected, only left outside the study's boundary. Verdicts are those of Cases C and D of the base scenario at the actual masses (Table~\ref{tab:thread-trace}).}
+\label{tab:requirements-status}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Measure & Stakeholder (SN) & System (SLR) & Sub-system (HLR) \\
+\midrule
+Held in the model & 30 & 42 & 31 \\
+In study & 11, plus 2 background & 23 & 31 \\
+Decomposed & 30 of 30, into SLRs & 23 of 23 in study, into HLRs & -- (lowest tier) \\
+Traced & 10 of 11 in study, to a kept objective & 42 of 42, to an SN & 31 of 31, to an SLR \\
+Allocated & -- (needs, not allocated) & 23 of 23 in study & 31 of 31, each to one system \\
+Verification defined & -- & 4 & 8 \\
+Verified & -- & 2 met, 1 in part, 1 reported & 7 met, 1 reported \\
+Validated & 1 (SN-AIR-05) & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+An out-of-study system requirement is kept and traced to its stakeholder requirement, so the study's set can be seen as a subset of the whole, but it is not decomposed or allocated. Its grey row in Table~\ref{tab:requirements-decomposition} means it was not investigated, not that it failed or was rejected. A \texttt{baseline} requirement describes the NAS as it operates today, and an \texttt{improved} requirement describes the proposed change.
+
+Table~\ref{tab:requirements-decomposition} is read left to right, from each stakeholder requirement to the system requirements that answer it and the HLRs beneath them. A requirement that answers more than one parent is written out where it first appears and named by its ID thereafter. The studied thread runs from SN-AIR-05 through SLR-CLR-13 and SLR-INF-02; Table~\ref{tab:thread-trace} follows it to the verification verdicts.
+
 
 % ---- Generated table (tools/export_report_tables.py): the Decomposition sheet of
 % cameo_models/print/requirements-review.xlsx in full. Owner, 2026-10-22.
@@ -48,9 +70,29 @@ and cite each one from it.}
 \end{landscape}
 % ---- end generated table
 
+
 \subsection{Thread Trace and Verification Results}
 \label{app:thread-trace}
-\plantodo{S13, S15 (2026-11-10)}{Introduce Table~\ref{tab:thread-trace} and cite it from Sections~\ref{sec:model-gap} and~\ref{sec:results}: how to read it (one row per verification definition; a verdict and what was measured in each case), what ``not exercised'' and ``not run'' mean, and that the stakeholder requirement is validated against the outcome table rather than verified. The verdict rules are Claude's draft (2026-11-10), applying the ``met if'' of each definition's objective in \texttt{nas\_verification.sysml}; owner to review them in \texttt{simulation/experiment\_scoring.py}, \texttt{verification\_verdicts}. The model has no link from a requirement to a sequence message, so the table has no sequence-step column; Section~\ref{sec:model-gap} walks that step in prose.}
+
+Table~\ref{tab:verdict-legend} defines the verdicts used in the thread trace (Table~\ref{tab:thread-trace}) and in the results (Section~\ref{sec:results}). Each verdict is given for one verification definition in one case.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Verification verdicts.}
+\label{tab:verdict-legend}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.5cm}@{}}
+\toprule
+Verdict & Meaning \\
+\midrule
+Met & The requirement is satisfied within the modeled conditions, either shown by the run (test or analysis) or holding by the design of the case (inspection). Where the definition judges a choice by the deciding party's own estimate, the verdict is given on that estimate and the truth model's value is reported beside it, not graded (D-044). \\
+Not met & The available evidence shows the requirement is not satisfied. \\
+Not exercised & The scenario did not produce the condition needed to evaluate the requirement. \\
+Not run & The verification procedure was defined but not executed. \\
+Reported & A measure was calculated, but the definition sets no acceptance criterion. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 % ---- Generated table (tools/export_report_tables.py, from the model and the verdicts that
 % simulation/experiment_scoring.py writes). Do not edit the .tex file: rerun both scripts.
@@ -59,9 +101,8 @@ and cite each one from it.}
 \end{landscape}
 % ---- end generated table
 
-\subsection{Full SysML Diagram Set}
+\subsection{Supporting SysML Architecture Views}
 \label{app:architecture}
-\plantodo{S10}{Diagrams not embedded in the body: full BDD/IBD set, requirements model, and complete traceability matrices (needs $\rightarrow$ objectives $\rightarrow$ requirements $\rightarrow$ systems $\rightarrow$ activities $\rightarrow$ information exchanges $\rightarrow$ aircraft behavior). Not yet modeled as views: BDDs and the requirements model.}
 
 % ---- Generated figures. sysml_figures.tex is written by
 % tools/render_sysml_diagrams.py and holds one figure per `view` in cameo_models/
@@ -69,40 +110,102 @@ and cite each one from it.}
 % by a body section from figures/sysml/fig-<viewName>.tex. Do not add SysML
 % figures here by hand: add the view to the model and rerun the script
 % (workflows/render-sysml-diagrams.md). Labels are fig:sysml-<viewName>.
-Every figure of the model in this report is a view defined in \texttt{nas\_package\_my\_views.sysml} and rendered from the SysML v2 text with Syside. Its caption names the view, the \texttt{.sysml} file that holds the content, and the date of the render. Views placed in the body appear where Section~\ref{sec:system-model} discusses them, and the phase activities in Appendix~\ref{app:conops}; the rest follow here.
+Every figure of the model in this report is a view defined in \texttt{nas\_package\_my\_views.sysml} and rendered from the SysML v2 text with Syside. Its caption names the view, the \texttt{.sysml} file that holds the content, and the date of the render. Views placed in the body appear where Section~\ref{sec:system-model} discusses them, and the phase activities in Appendix~\ref{app:conops}; the rest follow here. Table~\ref{tab:architecture-views} lists the main architecture views, what each is for, and where it appears.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Main SysML architecture views, their purpose, the model file that holds each, and the figure that shows it.}
+\label{tab:architecture-views}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.1cm}l@{}}
+\toprule
+View & Architectural purpose & Model source & Figure \\
+\midrule
+NAS BDD & Constituent-system decomposition & \texttt{nas\_block\_diagrams.sysml} & \ref{fig:sysml-nasBdd} \\
+Airspace management IBD & Tactical decision-making interfaces & \texttt{nas\_ibd\_airspace\_management.sysml} & \ref{fig:sysml-airspaceManagementIbd} \\
+Detailed airspace management IBD & Traffic flow management context & Same & \ref{fig:sysml-airspaceManagementIbdDetail} \\
+Flight operations IBD & Airline operational responsibilities & \texttt{nas\_block\_diagrams.sysml} & \ref{fig:sysml-flightOperationsIbd} \\
+Airport operations IBD & Airport facilities and ground handling & \texttt{nas\_block\_diagrams.sysml} & \ref{fig:sysml-airportOperationsIbd} \\
+Flight crew IBD & Flight deck and cabin crew coordination & \texttt{nas\_block\_diagrams.sysml} & \ref{fig:sysml-flightCrewIbd} \\
+Aircraft clearance states & Clearance amendment lifecycle & \texttt{nas\_state\_aircraft.sysml} & \ref{fig:sysml-aircraftClearanceStates} \\
+Conflict-resolution sequence & Decision and execution exchanges & \texttt{nas\_sequence\_case\_c.sysml} & \ref{fig:sysml-caseCConflictResolve} \\
+Analysis parametrics & Performance calculation interfaces & \texttt{nas\_analysis.sysml} & \ref{fig:sysml-analysisParametrics} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
 
 \input{figures/sysml/sysml_figures}
 % ---- end generated figures
 
-\subsection{Full Myopic-Optimization Conflict Catalog}
-\label{app:myopic}
-\plantodo{S9}{All candidate conflicts not carried into the main-body
-discussion or the S11--S14 demonstration scenario, each with: decision
-maker, decision variable, local objective/constraints, affected
-stakeholders, externalized costs, SoS consequence, and information needed
-to recognize the consequence.}
 
 \subsection{Optimization Experiment Detail}
 \label{app:optimization}
-\plantodo{S11, S12}{Full experiment matrix, constituent-model validation
-notes, and any sensitivity-analysis detail not included in
-Section~\ref{sec:results}.}
 
-% ---- Placeholders added 2026-10-09 (AI-drafted scaffolding, not report prose).
-\plantodo{S11}{Full options table: for each of the ten options, the
-maneuver per aircraft, instructions now, follow-up later, and what the
-decider must know to use it. Draft in
-\texttt{knowledge/models/experiment-options-and-scoring.md} \S2.}
+This appendix gives every value that sets up the experiment (Table~\ref{tab:scenario-definition}), every resolution option as each case saw it (Table~\ref{tab:scoring-matrix}), and the steps to reproduce both, and the results in Section~\ref{sec:results}, from the project repository.
 
-\plantodo{S11, S12}{Every option scored at four levels (the table from which
-each case picks one row), the per-viewpoint cost statements with their
-symbols defined, and the table of abstractions with reason and risk.}
-% ---- end placeholders 2026-10-09
+\subsubsection{Full Scenario Definition}
+\label{app:scenario-definition}
+Each value carries an evidence grade that conveys the level of confidence in its accuracy. The table is written by \nolinkurl{simulation/scenario_definition_table.py} from the same scenario file the scoring reads, and the derived values (residual climb, true airspeed, descent rate) come from the same OpenAP performance model~\cite{sun2020openap}, so the table does not differ from what was run.
+
+\input{figures/tables/scenario_definition_base}
+\FloatBarrier
+
+\subsubsection{Full Maneuver Scoring Matrix}
+\label{app:scoring-matrix}
+Table~\ref{tab:scoring-matrix} lists all ten options. The reference column is the truth model: the actual masses and cost indexes, with the scenario's constraints applied. Each case column shows what that case concluded, with its own information. Where an option is closed, the cell gives the reason class. Where it is open, the cell gives the case's own estimate of its impact, the fuel plus cost index times time summed over the four aircraft in kg fuel-equivalent, which for Case B is computed at the nominal mass and a typical cost index. Case A estimates nothing because its rule looks at single descents of AC2 and then of AC1, so its column separates the options the rule considered from those it never looked at.
+
+\begin{landscape}
+\begin{table}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Maneuver scoring matrix, base scenario, truth model at the actual masses. Calls: instructions now + follow-up later. Reference: \emph{Feasible} with the truth model's impact (kg fuel-equivalent). Codes: \textbf{P} physically infeasible (the aircraft cannot hold the level at its mass, or the maneuver cannot separate the pair); \textbf{S} infeasible under the scenario's constraints (level occupied, or may not be passed through); \textbf{I} excluded because the case's information cannot confirm it; \textbf{N} not considered by Case A's rule (``also'' gives the class that would have closed it). A code alone gives the same reason as the reference. A number: feasible but not selected, at the case's own estimated cost (kg fuel-equivalent); \textbf{bold}: selected. Generated by \texttt{experiment\_scoring.py} (\texttt{scoring\_matrix\_base\_actualMass.csv}).}
+\label{tab:scoring-matrix}
+\input{figures/tables/scoring_matrix_base_actualMass}
+\end{table}
+\end{landscape}
+
+\subsubsection{Reproducing the Experiment}
+\label{app:reproduce}
+\sloppy % the repository URL and paths do not hyphenate
+Every number in Section~\ref{sec:results} and in this appendix is produced by code and data in the project repository, \url{https://github.com/omokeefe/capstone_isd}. The scenario is \nolinkurl{projects/nas-sos-capstone/simulation/scenario_base.yaml}; the scoring is \nolinkurl{experiment_scoring.py} in the same folder; and \nolinkurl{tools/run_experiment.py} runs the whole pipeline in order. The steps, from the repository root:
+
+\begin{enumerate}
+\item Create a Python 3.14 virtual environment and install the pinned packages:
+{\scriptsize
+\begin{verbatim}
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r projects/nas-sos-capstone/simulation/requirements.txt
+\end{verbatim}
+}
+\item Run the tests. They include a check that the Python types and scenario keys match the SysML model's definitions, so results are not produced from code out of step with the model:
+{\scriptsize
+\begin{verbatim}
+.venv/Scripts/python.exe -m pytest projects/nas-sos-capstone/simulation
+\end{verbatim}
+}
+\item Run the experiment. It prints each case's choice and writes the results tables, this appendix's two tables, the verification verdicts and the results file the model reads. The other configurations are options of \texttt{experiment\_scoring.py}: \texttt{-{}-fidelity nominalMass} or \texttt{conceptual}, and \texttt{-{}-variation similar-weights}.
+{\scriptsize
+\begin{verbatim}
+.venv/Scripts/python.exe tools/run_experiment.py --no-render --no-compile
+\end{verbatim}
+}
+\item Compare with the committed results. No output means the run reproduced them; the pattern ignores lines that differ only by the run date:
+{\scriptsize
+\begin{verbatim}
+git diff --stat -I "[0-9]{4}-[0-9]{2}-[0-9]{2}" -- projects/nas-sos-capstone/report/figures/tables
+\end{verbatim}
+}
+\end{enumerate}
+
+The SysML model check, the diagram render and the report compile are optional further steps: they need the Syside CLI and a \LaTeX{} distribution, and the runner skips the model check when Syside is not installed. The same procedure is in \nolinkurl{workflows/reproduce-experiment.md}, and for Claude Code users the repository's \texttt{reproduce-experiment} skill runs it and reports the comparison.
+
 
 \subsection{Generative AI Use Disclosure}
 \label{app:genai}
 
-Generative AI was used as an assistant throughout this project. VS Code was the primary environment in which content was created, and the Claude Code extension (Anthropic) [cite] provided guidance, feedback, and draft content within it. Before that, two ChatGPT (OpenAI) [cite] conversations helped shape the project's direction. They were part of the reasoning that moved it from a trajectory-optimization study to the NAS modeled as a system of systems, with optimization as one capability inside the architecture. All AI-drafted content was reviewed and modified as needed to reflect my own views, understanding, and work.
+Generative AI was used as an assistant throughout this project. VS Code was the primary environment in which content was created, and the Claude Code extension (Anthropic) provided guidance, feedback, and draft content within it. Before that, two ChatGPT (OpenAI)conversations helped shape the project's direction. They were part of the reasoning that moved it from a trajectory-optimization study to the NAS modeled as a system of systems, with optimization as one capability inside the architecture. All AI-drafted content was reviewed and modified as needed to reflect my own views, understanding, and work.
 
 Beyond drafting content, AI was used as a guide in three ways. It supported schedule and progress management against the course milestones. It gave technical guidance. And it critiqued the work, sometimes in deliberately demanding reviewer roles. AI gave initial reviews of all sources I identified and downloaded, to help me prioritize my own reading. After I read and marked up a source, AI extracted my markings and folded them into a library of sources and excerpts that I drew on while writing. As I wrote report sections, I asked AI for reviews, modifications, critiques, and relevant sources and excerpts.
 
@@ -110,11 +213,35 @@ The project's engineering content was produced the same way, with AI drafting an
 
 I formulated the experiment, both conceptually and in detail. AI drafted the code that implements it, runs it, and measures its outputs. AI also wrote the supporting scripts: rendering the model's diagrams, exporting the requirements, generating this report's requirement tables, and extracting annotations from PDFs. Every scenario value used in the report was set or confirmed by me. 
 
-This disclosure is itself an example of the process. I wrote the first version. AI checked it against the project's decision log and journals and found what it left out: the ChatGPT conversations, the extent of the model and requirements drafting, and the transcription of my hand reviews. It then drafted this revision, which I edited. As with the rest of the work, the check against the record was the useful part, and the final wording is mine.
+All engineering decisions, assumptions, model boundaries, scenario configurations, interpretations of experimental results, and conclusions presented in this report are my responsibility. AI-generated engineering artifacts were reviewed for consistency with the project's objectives and my understanding of the modeled systems. Limitations in the verification and validation of these artifacts are identified in the report.
 
 \subsection{Source Register}
 \label{app:sources}
-\plantodo{S1--S4}{Reference or reproduce the evidence/source register
-(\texttt{evidence/source-register.md}): source, publication type,
-NAS lifecycle phase, systems/stakeholders addressed, architectural and
-optimization evidence extracted, and confidence/limitations.}
+The References section lists only the 22 sources cited in this report. They are a subset of a larger library of 102 sources gathered over the project, each with a bibliography entry. Most of them have a short summary and a relevance rating from 0 (not relevant) to 5 (core), and the ones I read closely also have my highlighted passages and notes. That library is the project's source register, held in the repository at \texttt{evidence/source-register.md}, with the bibliography in \texttt{evidence/sources/references.bib}.
+
+The 80 sources that are not cited still shaped the work. They framed the problem, informed the stakeholder and requirements analysis, set modeling conventions, or supplied background values that were checked against a cited source. Others were read and judged out of scope once the study narrowed to one en-route decision. Table~\ref{tab:source-register} groups the full library by topic and gives the number gathered and cited in each group.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Sources gathered for the project, by topic. ``Cited'' counts the sources in the References section; the remainder are held in the source register.}
+\label{tab:source-register}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{8.2cm}rr@{}}
+\toprule
+Topic & What the sources contain & Gathered & Cited \\
+\midrule
+Airline and airport operations & Airline schedule planning, turnaround, disruption and recovery, airline operations centers and dispatch, airport surface and collaborative decision making. & 17 & 1 \\
+MBSE and systems engineering methods & SysML and MBSE case studies, ontologies, the INCOSE handbook and requirements guide, ISO/IEC/IEEE 15288, and systems engineering return on investment. & 26 & 1 \\
+Systems of systems and ATM modeling & The NAS and urban air mobility as systems of systems, and agent-based, formal and simulation models of air traffic control. & 11 & 0 \\
+NAS and ATM concepts, architecture and regulation & FAA orders, handbooks and the AIM; NAS enterprise architecture and data standards; ICAO and SESAR operational concepts; trajectory-based operations reports. & 22 & 4 \\
+Trajectory prediction, conflict resolution and collaborative ATM & Climb and mass prediction, controller conflict-resolution strategies and automation, conflict probes, and airspace-user priority and cost schemes. & 13 & 10 \\
+Aircraft performance, fuel and emissions & Aircraft performance and fuel-burn models, 737 MAX 9 data, cost index, and emissions methods. & 9 & 3 \\
+Policy and environmental goals & U.S., ICAO and European targets for aviation emissions. & 3 & 3 \\
+Not relevant & One source on personal knowledge management, kept only as process background. & 1 & 0 \\
+\midrule
+Total & & 102 & 22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The uncited share is largest in the operations, methods and systems-of-systems groups. Those sources were gathered early, to understand the NAS as a whole before the study narrowed to one en-route decision. They remain relevant to the wider architecture in Section~\ref{sec:system-model}, even though the experiment tests only one decision within it. The trajectory and conflict-resolution group is the reverse: most of it is cited, because it was gathered to support that experiment.

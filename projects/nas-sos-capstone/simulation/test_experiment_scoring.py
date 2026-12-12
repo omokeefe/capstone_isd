@@ -272,3 +272,45 @@ def test_verdicts_file(tmp_path, monkeypatch, base):
     monkeypatch.setattr(es, "TABLE_DIR", tmp_path / "tables")
     p = es.write_verdicts(res, "base_actualMass")
     assert p.exists() and p.read_text(encoding="utf-8").startswith("verification def,case,verdict,measured")
+
+
+# --------------------------------------------------------------------------- appendix tables (2026-12-12)
+def test_case_a_walk_ends_in_the_choice(base):
+    sc, res = base
+    walk = es.case_a_walk(sc, res["perf"])
+    assert walk[-1][0] == res["cases"]["A"]["option"]
+    assert all(oid != walk[-1][0] for oid, _ in walk[:-1])  # every earlier entry was rejected
+
+
+def test_scoring_matrix_classes(base):
+    sc, res = base
+    rows = {r["option"]: r for r in es.scoring_matrix_rows(res)}
+    assert len(rows) == len(sc.options)
+    assert rows["O1"]["reference"][0] == "S" and rows["O8"]["reference"][0] == "S"  # scenario constraints
+    assert rows["O3"]["reference"][0] == "P" and rows["O7"]["reference"][0] == "P"  # AC1 cannot hold FL400; speed fails
+    assert rows["O4"]["B"][0] == "I" and rows["O4"]["C"][0] == "SEL"  # the share opens the climb
+    assert rows["O3"]["C"][0] == "P"  # ... and closes the one AC1 cannot fly
+    assert rows["O5"]["A"][0] == "N"  # flyable, but not what the rule looks at
+    for k in es.CASES:  # the selected cell is the case's choice
+        assert [o for o, r in rows.items() if r[k][0] == "SEL"] == [res["cases"][k]["option"]]
+
+
+def test_scoring_matrix_files(tmp_path, monkeypatch, base):
+    sc, res = base
+    monkeypatch.setattr(es, "TABLE_DIR", tmp_path)
+    written = es.write_scoring_matrix(res, "base_actualMass")
+    assert [p.suffix for p in written] == [".csv", ".tex"] and all(p.exists() for p in written)
+
+
+def test_scenario_definition_grades_and_values(tmp_path, monkeypatch, base):
+    import yaml
+    import scenario_definition_table as sdt
+
+    sc, res = base
+    raw = yaml.safe_load(SCENARIO.read_text(encoding="utf-8"))
+    table = sdt.rows(sc, res["perf"], raw)
+    assert {g for *_, g, _ in table} <= set(sdt.GRADES)
+    values = {par: val for _, par, val, _, _ in table}
+    assert values["Masses, AC1 / AC2"] == "71,020 / 62,980 kg"
+    monkeypatch.setattr(es, "TABLE_DIR", tmp_path)
+    assert all(p.exists() for p in sdt.write(sc, table))

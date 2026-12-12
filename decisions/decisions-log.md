@@ -6,6 +6,25 @@ supersedes it and link back with `[[decisions-log]]`-style references or a direc
 
 ---
 
+## D-054 — HLR-ACF-05 verified by inspection, met in every case; "met" covers inspection as well as test or analysis
+
+**Date:** 2026-12-12
+**Status:** active. Owner direction in session ("For ACF-05's no verification, I would classify it as met (best in case c) and there's essentially an inspection verification"; "make them and re-run"). Resolves the owner's 2026-12-03 note in `06_results_discussion.tex` ("ACF-05 is satisfied inherently through the ADS-B surveillance reports and improved through the performance share"). Model and code edits by Claude; owner to review.
+
+**Decision:**
+
+1. **New verification def `VerifyAircraftStateShared`** (`nas_verification.sysml`) verifies HLR-ACF-05 by inspection, all cases: met if the aircraft's current state reaches the deciding party, by ADS-B Out (position, altitude, speed) in every case, and with the airline's share of its performance in cases C and D. One usage, `aircraftStateSharedCaseC`, names case C as the case that shows it fullest ("best in case c").
+2. **`verification_verdicts`** (`simulation/experiment_scoring.py`) gives it "met" in all four cases; the measured text says which source carries the state.
+3. **"Met" includes inspection.** Some verdicts are shown by the run (test or analysis); others hold by the design of the case (inspection): `VerifyViableOptionsByMeans`, `VerifyOptionImpactByMeans`, `VerifyLowestImpact*` in case A, `VerifyPerformanceShareUsed` in cases A and B, and now `VerifyAircraftStateShared`. Both are means of being met; the report's verdict legend says so rather than adding a separate verdict. "Not applicable" is left out of the legend because no verdict in the report uses it.
+
+**Rationale:** HLR-ACF-05 is baseline: ADS-B Out already makes the aircraft's state available to ATC, so a "no verification definition" row understated the thread. Inspection is the method the requirement already records (`verificationMethod = byInspection`).
+
+**Alternatives considered:** met only in cases C and D (rejected: contradicts the 2026-12-03 note that ADS-B satisfies it inherently); a separate "met by construction" verdict (rejected by the owner: both are means of being met).
+
+**Consequences:** conformance tests 43 passed; `syside check` passes; all five verdict files regenerated (base and similar-weights, nominal and actual mass, stay variants); `thread_trace.tex` now shows HLR-ACF-05 met in A–D; report recompiles. Verification defs now cover 4 of 23 SLRs and 8 of 31 HLRs. Not changed (owner's prose): the 2026-12-03 note and the "7 of the 31 HLRs" sentence in `06_results_discussion.tex`. Pre-existing, not from this change: four undefined references at `09_appendices.tex` line 11 (`fig:prepareForDepartureActivity` and three more; the generated labels are `fig:sysml-<viewName>`).
+
+---
+
 ## D-053 — Four trajectory concepts kept apart in the state machine; a kept amendment is a state; the crew's "unable" is a branch; the Case C sequence ends with AC2 at FL400
 
 **Date:** 2026-12-10

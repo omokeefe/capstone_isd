@@ -4,7 +4,9 @@ Steps, in order:
   0. confirm the Python matches the model (simulation/test_model_conformance.py); stop if
      it does not, so no results are produced from a tool out of step with the model (D-036);
   1. score the experiment at the requested fidelity (simulation/experiment_scoring.py),
-     writing the CSV and LaTeX tables and the results .sysml file;
+     writing the CSV and LaTeX tables (including the appendix scoring matrix) and the
+     results .sysml file; then write the appendix scenario definition
+     (simulation/scenario_definition_table.py);
   2. draw the two OpenAP figures (simulation/b739_envelope.py);
   3. check the model (syside check), including the generated results file;
   4. re-render every SysML view and regenerate the appendix figure list
@@ -50,6 +52,11 @@ def main() -> int:
     if args.variation:
         score += ["--variation", args.variation]
     run(score)
+    # the appendix scenario definition (every value, graded); the scoring matrix is written by the step above
+    table = [py, str(SIM / "scenario_definition_table.py")]
+    if args.variation:
+        table += ["--variation", args.variation]
+    run(table)
     run([py, str(SIM / "b739_envelope.py")])
 
     syside = os.environ.get("SYSIDE_EXE") or (str(SYSIDE_DEFAULT) if SYSIDE_DEFAULT.exists() else shutil.which("syside"))
