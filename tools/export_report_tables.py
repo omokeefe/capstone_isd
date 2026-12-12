@@ -72,16 +72,17 @@ def stakeholder_table() -> str:
     head, body = rows[0], [r for r in rows[1:] if r and r[1]]
     i = {h: k for k, h in enumerate(head)}
     body.sort(key=lambda r: (-(r[i["Decision Score"]] or 0), str(r[i["Stakeholder"]])))
-    cols = [("PESTLE domain", "1.9cm", "PESTLE Domain"), ("Stakeholder", "3.3cm", "Stakeholder"),
-            ("Stated interest", "3.2cm", "Stated Interest"), ("Trajectory impact", "1.6cm", "Trajectory-Decision Impact"),
-            ("Importance", "1.6cm", "Standalone Importance"), ("Score", "0.8cm", "Decision Score"),
-            ("Recommended treatment", "2.3cm", "Recommended Treatment")]
+    cols = [("PESTLE domain", "2.2cm", "PESTLE Domain"), ("Stakeholder", "3.0cm", "Stakeholder"),
+            ("Stated interest", "3.0cm", "Stated Interest"), ("Trajectory impact", "1.6cm", "Trajectory-Decision Impact"),
+            ("Importance", "1.7cm", "Standalone Importance"), ("Score", "0.9cm", "Decision Score"),
+            ("Recommended treatment", "2.2cm", "Recommended Treatment")]
     spec = "@{}" + "".join(col(w) for _, w, _ in cols) + "@{}"
     hdr = " & ".join(rf"\textbf{{{c}}}" for c, _, _ in cols) + r" \\"
     out = [header_note("knowledge/models/capstone_stakeholder_assessment.xlsx, sheet \"Stakeholder Assessment\""),
-           GROUP % "3pt",
+           GROUP % "4pt",
            rf"\begin{{longtable}}{{{spec}}}",
-           rf"\caption{{Assessment of all {len(body)} candidate stakeholders, sorted by decision score (\texttt{{capstone\_stakeholder\_assessment.xlsx}}). Score is standalone importance (high 3, medium 2, low 1) plus trajectory-decision impact (yes 2, indirect 1, no 0); the workbook's other columns (MOPs, MOEs, rationale) are not shown.}}\label{{tab:stakeholder-assessment-excerpt}}\\",
+           # \raggedright: the long file name cannot break, so a justified caption stretches its first line
+           rf"\caption[Assessment of all {len(body)} candidate stakeholders, sorted by decision score]{{\raggedright Assessment of all {len(body)} candidate stakeholders, sorted by decision score (\texttt{{capstone\_stakeholder\_assessment.xlsx}}).}}\label{{tab:stakeholder-assessment-excerpt}}\\",
            r"\toprule", hdr, r"\midrule", r"\endfirsthead",
            rf"\multicolumn{{{len(cols)}}}{{@{{}}l}}{{\textit{{Table \thetable{{}} continued}}}}\\", r"\toprule", hdr, r"\midrule", r"\endhead",
            r"\bottomrule", r"\endlastfoot"]
@@ -219,7 +220,9 @@ def objectives_table() -> str:
                  ", ".join(f"{s['id']} ({ex.SCOPE_TAGS[ex.scope(s)].lower()})" for s in outside) or (r"\textit{none}" if not needs else ""),
                  ", ".join(r["id"] for r in reached), ", ".join(h["id"] for h in hl)]
         out.append(" & ".join(cells) + r" \\")
-    loose = [s for s in sn if not s["attrs"].get("objectiveRefs")]
+    # Stakeholder requirements that name no objective row are left out of the
+    # table (owner review, 2026-12-12); they remain in the requirements appendix.
+    loose = []
     if loose:
         out.append(r"\midrule")
         out.append(r"\multicolumn{6}{@{}l}{\textbf{Stakeholder requirements that name no objective row}}\\*")
@@ -412,7 +415,7 @@ def trace_table() -> str:
            (rf"\caption{{The thread end to end: {THREAD_SN}, the objectives it serves and the use case that refines it; the system requirements that answer it and the HLRs under them, "
             r"each with the parts that satisfy it, its verification definitions (\texttt{nas\_verification.sysml}) and the verdict of each in each case of the base scenario at the actual masses "
             rf"(\texttt{{verdicts\_{TRACE_RUN.replace('_', chr(92) + '_')}.csv}}, written by \texttt{{experiment\_scoring.py}}). \textsc{{[improved]}}: not met by today's NAS; \textsc{{[baseline]}}: met by today's NAS. "
-            r"Where a definition judges a choice by the deciding party's own estimate, the truth model's impact (kg fuel-equivalent) is reported in the cell, not graded (D-044). "
+            r"Where a definition judges a choice by the deciding party's own estimate, the truth model's impact (kg fuel-equivalent) is reported in the cell, not graded. "
             r"The stakeholder requirement is validated against the outcome table (Table~\ref{tab:outcomes}), not verified.}"
             r"\label{tab:thread-trace}\\"),
            r"\toprule", hdr, r"\midrule", r"\endfirsthead",

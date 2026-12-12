@@ -67,9 +67,9 @@ package MyViews {
             filter @ AirspaceManagementIBD::IBDVisible;
         }
 
+        // Not printed (owner review 2026-12-12): ATC's decision support (decisionSupport : AtcDecisionSupport) is the En Route Decision Support Tool (EDST), the conflict probe in the en route automation (ERAM) that the sector controllers use (FAA JO 7110.65BB, para. 13-1-1). It is not a Command Center tool.
+        // Not printed: today EDST uses generic aircraft performance; the airline's performance share shown arriving at it is the proposed improvement, not part of today's system.
         // caption: Airspace management internal block diagram at the detailed level, which adds traffic flow management (the Command Center, the traffic management unit and the flow management tools)
-        // note: ATC's decision support (decisionSupport : AtcDecisionSupport) is the En Route Decision Support Tool (EDST), the conflict probe in the en route automation (ERAM) that the sector controllers use (FAA JO 7110.65BB, para. 13-1-1). It is not a Command Center tool.
-        // note: Today EDST uses generic aircraft performance; the airline's performance share shown arriving at it is the proposed improvement, not part of today's system.
         view airspaceManagementIbdDetail : InterconnectionView {
             attribute showInheritedRows = false; // CLI only: hide inherited (^) rows such as performedActions
             // Detailed airspace management IBD (D-051): adds everything tagged #IBDDetail

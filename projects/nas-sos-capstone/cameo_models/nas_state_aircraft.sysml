@@ -112,8 +112,8 @@ package AircraftStates {
         }
         state keepingAmendedClearance {
             doc /* The amended clearance is the accepted intent for the rest of the flight;
-             * the original flight plan is unchanged and no clearance back is expected
-             * (D-041, D-048). Cost after the hold is reported, not counted. */
+             * the original flight plan is unchanged and no clearance back is expected.
+             * Cost after the hold is reported, not counted. */
         }
         state onGroundAfterArrival {
             doc /* From landing to block-in: the end of the Arrive activity. */

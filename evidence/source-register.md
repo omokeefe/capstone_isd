@@ -191,7 +191,7 @@ Rating scale (be honest — a register where everything is a 4 or 5 is not usefu
 
 - **`sun2020openap` (rated 4): the paper and the installed package differ in two places.** The paper includes a wave-drag term above the critical Mach number (Eq. 34) and says compressibility "should not be ignored" there; openap 2.6.2 leaves it off by default. The paper's fuel-flow curve (Eq. 38 to 40) is not the curve the package now uses. The 737 MAX 9 is not in the paper. Validation is against BADA 3 and one Cessna Citation flight at about 10,000 ft. Details in the summary.
 - **`kulkarni2019ctopSlotSubstitution` (rated 3).** A seven-page technical memorandum on one invented scenario; pre-departure flow management, not conflict resolution. Held for two sentences: a U.S. precedent for an airline stating a cost to the FAA, and a published statement that the airline gains by overstating it.
-- `bartel2008thrustFuel` is still not held. Its thrust equations are reproduced in `sun2020openap` (Eq. 22 and 23), which is what the report now points to.
+- `bartel2008thrustFuel` is not held as a file in `evidence/sources/`; the owner read it before submission (2026-12-12). Its thrust equations are reproduced in `sun2020openap` (Eq. 22 and 23).
 - Nothing rated 0–1.
 
 ### Flags raised 2026-10-10, evening (3 files held since 2026-10-05 registered; 4 web-only method entries)

@@ -13,7 +13,7 @@ Two claims are central to the project. The first, explored by experiment, is tha
 \subsection{Overview of the Project}
 \label{sec:overview}
 
-In the NAS, operational decisions are made by independent actors, each of which may or may not account for the effect on the others. Those actors include regulatory agencies, air traffic service providers, airport operators, airline operations centers, maintenance (MRO) suppliers, flight crews, passengers, and the aircraft systems themselves. Substantial architectural work exists within individual domains, but the relationships and information flows between domains are often incompletely represented. 
+In the NAS, operational decisions are made by independent actors, each of which may or may not account for the effect on the others. Those actors include regulatory agencies, air traffic service providers, airport operators, airline operations centers, maintenance suppliers, flight crews, passengers, and the aircraft systems themselves. Substantial architectural work exists within individual domains, but the relationships and information flows between domains are often incompletely represented. 
 
 Existing models frequently focus on one actor or one problem, and show one or more of the following limitations:
 \begin{itemize}
@@ -36,9 +36,9 @@ A literature review explored the makeup of the NAS more generally and the variou
     \item Tactical flight execution and disruption management
 \end{itemize}
 
-Airline planning and operations literature focused on schedule planning, fleet assignment, crew scheduling, and maintenance routing. In general these operations consist of a series of optimization problems that are solved sequentially, long before a flight enters the NAS, and the chosen solutions define the input conditions to the day-of-operations and turnaround, and OCC/dispatch and flight execution problem spaces, which are more directly relevant to the intent-to-trajectory problem space this capstone addresses.
+Airline planning and operations literature focused on schedule planning, fleet assignment, crew scheduling, and maintenance routing. In general these operations consist of a series of optimization problems that are solved sequentially, long before a flight enters the NAS. The chosen solutions define the input conditions to the day-of-operations and AOCC/dispatch and flight execution problem spaces, which are more directly relevant to the intent-to-trajectory problem space this capstone addresses.
 
-The literature focused on day-of operations explored how airlines and airports coordinate to manage flight schedules, gate assignments, and turnaround times, as well as how weight and balance considerations affect aircraft performance and safety. The OCC/dispatch and flight execution literature focused on disruption management, dispatcher responsibilities, and nominal ATC/IFR flow.
+The literature focused on day-of operations explored how airlines and airports coordinate to manage flight schedules, gate assignments, and turnaround times, as well as how weight and balance considerations affect aircraft performance and safety. The AOCC/dispatch and flight execution literature focused on disruption management, dispatcher responsibilities, and nominal ATC/IFR flow.
 
 Very few of the sources utilized a systems engineering approach to model the problem space and the relationships between the various actors and systems. \cite{liu2025mbseAtmSmt} developed a model of the NAS using MBSE to represent the various actors and systems, but it did not focus on the propagation of intent through the system and did not publish their models publicly. 
 

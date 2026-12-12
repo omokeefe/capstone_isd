@@ -5,7 +5,7 @@
 % Structure of the experiment: knowledge/models/experiment-definition.md and
 % knowledge/models/experiment-options-and-scoring.md; decisions D-013 to D-025.
 
-The experiment tests the airline-to-ATC interface proposed in Section~\ref{sec:proposed-interface}, resolving around one conflict with and without the information carried by the proposed interface. Each theoretial resolution is scored at different system boundaries, including those of the aircraft, the airline, the sector and the system. This section and Section~\ref{sec:results} cover step 8 of Table~\ref{tab:se-processes}.
+The experiment tests the airline-to-ATC interface proposed in Section~\ref{sec:proposed-interface}, resolving around one conflict with and without the information carried by the proposed interface. Each theoretical resolution is scored at different system boundaries, including those of the aircraft, the airline, the sector and the system. This section and Section~\ref{sec:results} cover step 8 of Table~\ref{tab:se-processes}.
 
 \subsection{Scenario}
 \label{sec:scenario}
@@ -32,7 +32,7 @@ The crossing pair is at FL380, which places the heavy aircraft near its service 
 \subsection{Cases and Resolution Options}
 \label{sec:experiment-method}
 
-Four cases are considered, each with differing levels of apriori information, and are summarized in Table~\ref{tab:cases}. The decider's knowledge of the aircraft's perfomance and the relative expense of airline costs determines which resolution options it can offer. 
+Four cases are considered, each with differing levels of apriori information, and are summarized in Table~\ref{tab:cases}. The decider's knowledge of the aircraft's performance and the relative expense of airline costs determines which resolution options it can offer. 
 
 \begin{table}[h]
 \centering
@@ -138,21 +138,21 @@ Of the two terms, the change in $\mathcal{U}_k$ matters most in this scenario. M
 
 In more detail, Case A applies its rule, one descent. Each automated case chooses, among the options it is allowed to offer, the option whose estimated total of Eq.~\ref{eq:ac-cost} over all aircraft, the airspace cost without workload, is lowest. Case B uses the type's nominal mass for every aircraft and values time at a typical cost index of 30 (22.7 kg/min). Cases C and D use each aircraft's actual mass and cost index. Case D also rejects an option that delays a flight with connections past its threshold. Whatever a case chooses is then scored at the actual masses, and that score is what the tables report.
 
-Schedule reliability enters as a step cost, as described by \cite{pilon2019udppMargins}, which occurs when a flight with connections is delayed past a given threshold. At the time threshold associated with missed connections, the flight incurs a cost $K$ on top of Eq.~\ref{eq:ac-cost}. No sourced value of $K$ is presently held, so the tables report whether the threshold is crossed, not a dollar figure.
+Schedule reliability enters as a step cost, as described by \cite{pilon2019udppMargins} and shown in Figure~\ref{fig:cost-of-delay}, which occurs when a flight with connections is delayed past a given threshold. At the time threshold associated with missed connections, the flight incurs a cost $K$ on top of Eq.~\ref{eq:ac-cost}. No sourced value of $K$ is presently held, so the tables report whether the threshold is crossed, not a dollar figure.
 
 Carbon dioxide can be derived from the chemical formula of Jet-A fuel, as 3.16 kg per kilogram of fuel \cite{icao2024icecMethodology}. Instructions issued by controllers are counted for those required to resolve the initial conflict as well as those to clear the aircraft back to its original path, but are not presently converted to a USD cost. An aircraft moved to a level where it burns less fuel per nautical mile stays there once the conflict has cleared, so it needs no instruction to return and no return is costed. Any other aircraft moved is cleared back to its planned level, and its return is costed.
-% Added 2026-11-14: the owner's markup set Table 8 to stay_at_new_level: if_better ("Run with stay @ new level, if better").
 
 \begin{figure}[htbp]
 \centering
-\figorbox[0.7\textwidth]{single_flight_cost_per_delay.png}{\texttt{attachments/single\_flight\_cost\_per\_delay.png}}
+% trim removes the source paper's own caption from the bottom of the image
+\includegraphics[width=0.7\textwidth,trim=0 34bp 0 0,clip]{single_flight_cost_per_delay.png}
 \caption{Cost of delay for one flight, with steps where a margin is exceeded. Reproduced from \cite{pilon2019udppMargins}, Figure 1.}
 \label{fig:cost-of-delay}
 \end{figure}
 
 \subsection{Aircraft Model and Its Simplifications}
 \label{sec:scoring-limits}
-Calculating a fuel and time cost involves defining a truth model to enable comparison of the resultant airspace performance observed as a result of resolving conflicts using the various optoins. The OpenAP (open aircraft performance model, TU Delft) is used to define that entitled information and supplies fuel flow, thrust and drag for the scenario aircraft, which are combined in the equations of motion to determine fuel and time deltas.
+Calculating a fuel and time cost involves defining a truth model to enable comparison of the resultant airspace performance observed as a result of resolving conflicts using the various options. The OpenAP (open aircraft performance model, TU Delft) is used to define that entitled information and supplies fuel flow, thrust and drag for the scenario aircraft, which are combined in the equations of motion to determine fuel and time deltas.
 
 Each aircraft is a point mass in steady flight at a constant Mach number. Drag, maximum thrust and fuel flow are taken from OpenAP \cite{sun2020openap}, which uses a two-term drag polar and, above 30,000 ft, the two-shaft turbofan thrust model of \textcite{bartel2008thrustFuel}. 
 

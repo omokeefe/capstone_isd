@@ -58,7 +58,7 @@ def rows(sc: es.Scenario, perf: es.PerformanceModel, raw: dict) -> list[tuple[st
     # ---- aircraft
     A = "Aircraft"
     add(A, "Type, all four aircraft", f"{sc.aircraftType} (737 MAX 9)", "Assumption",
-        "One type for simplicity (D-015); OpenAP model \\cite{sun2020openap}, which borrows the MAX 8 drag polar")
+        "One type for simplicity; OpenAP model \\cite{sun2020openap}, which borrows the MAX 8 drag polar")
     add(A, "Nominal mass (case B's one weight per type)", f"{nom:,.0f} kg", "Assumption",
         "Mid-cruise: empty weight 45,000 kg, payload about 16,000 kg, fuel about 6,000 kg; one weight per type as in \\cite{coppenbarger1999climbPrediction}")
     add(A, "Mass spread", f"$\\pm${spread * 100:g}\\% of nominal", "Sourced",
@@ -66,11 +66,11 @@ def rows(sc: es.Scenario, perf: es.PerformanceModel, raw: dict) -> list[tuple[st
     add(A, "Masses, AC1 / AC2", f"{ac1.cruise.massKg:,.0f} / {ac2.cruise.massKg:,.0f} kg", "Derived",
         "Nominal $\\times$ (1 $\\pm$ spread): heavy and light")
     add(A, "Masses, AC3 / AC4", f"{ac['AC3'].cruise.massKg:,.0f} / {ac['AC4'].cruise.massKg:,.0f} kg", "Assumption", "Nominal mass")
-    add(A, "Cruise Mach, all four", f"{ac1.cruise.machNumber:.2f} (MMO {0.82:.2f})", "Assumption",
-        "Owner direction 2026-10-10; MMO from OpenAP's type data")
+    add(A, "Cruise Mach, all four", f"{ac1.cruise.machNumber:.2f} (MMO {0.82:.2f})", "SME",
+        "SME decision; MMO from OpenAP's type data")
     add(A, "True airspeed at FL380, Mach 0.80", f"{tas:.0f} kt", "Derived", "ISA, still air")
     add(A, "Cruise levels", f"AC1, AC2 {fl(ac1.cruise.altitudeFt)}; AC3, AC4 {fl(ac['AC3'].cruise.altitudeFt)}", "SME",
-        "Westbound even levels, above FL350 so the climb rule binds cases A and B (D-013, D-014)")
+        "Westbound even levels, above FL350")
     add(A, "Routes and headings at the crossing",
         f"AC1 {route(ac1)} {heading['AC1']}$^\\circ$; AC2 {route(ac2)} {heading['AC2']}$^\\circ$; "
         f"AC3, AC4 {route(ac['AC3'])} on AC1's track",
@@ -87,7 +87,7 @@ def rows(sc: es.Scenario, perf: es.PerformanceModel, raw: dict) -> list[tuple[st
     add(G, "Relative position, crossing pair", f"Both at {fl(g['crossing_level_ft'])}, each about {tas * g['time_to_crossing_min'] / 60:.0f} NM "
         f"({g['time_to_crossing_min']} min) from the crossing", "Derived", "True airspeed $\\times$ time to crossing")
     add(G, "In-trail spacing", f"AC3 about 2 NM behind AC1's position on the same track, at {fl(g['blocked_levels_ft'][0])}; AC4 in trail behind AC3",
-        "SME", "Owner 2026-11-10 (D-047): too close for AC1 to descend through AC3's level")
+        "SME", "Too close for AC1 to descend through AC3's level")
     add(G, "Levels occupied under the crossing", ", ".join(fl(x) for x in g["blocked_levels_ft"]), "Derived", "AC3 and AC4's level")
 
     # ---- timing
@@ -95,25 +95,25 @@ def rows(sc: es.Scenario, perf: es.PerformanceModel, raw: dict) -> list[tuple[st
     add(T, "Time to crossing at the decision", f"{g['time_to_crossing_min']} min", "Assumption",
         "Within the 8 to 20 min look-ahead of the controller interview studies")
     add(T, "Maneuver hold at the new level or path", f"{g['maneuver_hold_min']} min", "SME",
-        "Owner 2026-10-29: about 10 min is the bare minimum to clear AC3 and AC4; margin for radio delays")
+        "About 10 min is the bare minimum to clear AC3 and AC4; margin for radio delays")
     add(T, "Climb and descent rates", f"Climb at the rate thrust allows, capped at {es.CLIMB_RATE_FPM:,.0f} ft/min; descent {abs(perf.descent_rate_fpm):,.0f} ft/min",
-        "Derived", "Climb: OpenAP thrust and drag (D-024); descent: OpenAP WRAP typical constant-Mach descent rate")
+        "Derived", "Climb: OpenAP thrust and drag; descent: OpenAP WRAP typical constant-Mach descent rate")
     add(T, "Vector (turn behind)", f"{g['vector_extra_nm']:g} NM of extra track", "Derived",
         "5 NM / cos 21.5$^\\circ$ $\\approx$ 5.4 NM delay along track at the 43$^\\circ$ crossing, plus margin")
     add(T, "Slow-down for O9 (AC3, AC4)", f"{g['slow_mach']:.2f} Mach for {g['slow_min']} min", "SME",
-        "Owner 2026-10-29: opens 3+ NM ahead of AC3")
+        "Opens 3+ NM ahead of AC3")
     add(T, "Speed lever (O7)", f"$\\pm${g['speed_change_mach']:.2f} Mach; cannot separate the pair", "Assumption",
-        "Built to fail, so the speed lever is shown and closed (D-014)")
+        "Built to fail, so the speed lever is shown and closed")
 
     # ---- airline objectives
     O = "Airline objectives"
     add(O, "Cost index",
         "; ".join(f"{a.flightNumber} CI {a.costIndex / ci_conv:.0f} = {a.costIndex:.2f} kg/min" for a in sc.flights), "SME",
-        "Boeing cost index, 1 CI = 100 lb/h = 0.756 kg/min (owner); fuel-equivalent form of \\cite{mori2022massCruise}")
+        "Boeing cost index, 1 CI = 100 lb/h = 0.756 kg/min (SME); fuel-equivalent form of \\cite{mori2022massCruise}")
     add(O, "Cost index case B assumes", f"CI {c['nominal_cost_index'] / ci_conv:.0f} = {c['nominal_cost_index']:.2f} kg/min", "Assumption",
-        "Middle of the scenario's range (D-037)")
+        "Middle of the scenario's range")
     add(O, "Schedule on entry", "; ".join(f"{a.flightNumber} {a.scheduleDeltaMin:+g} min" for a in sc.flights), "Assumption",
-        "Positive is late; owner confirmed 2026-10-29")
+        "Positive is late")
     add(O, "Connections", "; ".join(f"{a.flightNumber} {'yes' if a.hasConnections else 'no'}" for a in sc.flights), "Assumption", "AC1 carries the connection pressure")
     add(O, "Connection threshold", f"{c['connection_threshold_min']} min late", "SME", "Arrival slots 10 to 15 min apart")
     add(O, "Delay margin AC1's airline would share",
@@ -131,14 +131,14 @@ def rows(sc: es.Scenario, perf: es.PerformanceModel, raw: dict) -> list[tuple[st
     add(P, "Climb rule (cases A and B)", f"No climb offered above {fl(g['climb_rule_ft'])} without the weight", "Sourced",
         "\\cite{engility2014tasarAlaska}, p. 8")
     add(P, "Levels an aircraft may not pass through",
-        "; ".join(f"{k}: {', '.join(fl(x) for x in v)}" for k, v in g.get("no_transit_levels_ft", {}).items()), "SME", "Owner 2026-11-10 (D-047)")
+        "; ".join(f"{k}: {', '.join(fl(x) for x in v)}" for k, v in g.get("no_transit_levels_ft", {}).items()), "SME", "Traffic")
     add(P, "Return to the planned level", f"Re-climb available: {'yes' if g['reclimb_available'] else 'no'}; stay at the new level: {str(g.get('stay_at_new_level', 'never')).replace('_', ' ')}",
-        "Assumption", "A moved aircraft stays where it burns less fuel per NM, otherwise is cleared back (D-041, D-048)")
+        "Assumption", "A moved aircraft stays where it burns less fuel per NM, otherwise is cleared back")
 
     # ---- economics
     E = "Economic assumptions"
     add(E, "Fuel price", f"{c['fuel_price_usd_per_kg']:.2f} USD/kg (about {c['fuel_price_usd_per_kg'] * 3.04:.2f} USD/gal)", "SME",
-        "Owner: Jet-A seen at 4.80 to 8.47 USD/gal with airport markups")
+        "Jet-A seen at 4.80 to 8.47 USD/gal with airport markups")
     add(E, "Emissions conversion", f"{c['co2_per_kg_fuel']:.2f} kg CO$_2$ per kg fuel", "Sourced", "\\cite{icao2024icecMethodology}, p. 6")
     add(E, "Carbon price", f"{c['carbon_price_usd_per_t']:.0f} USD/t CO$_2$", "Assumption", "CORSIA-style credit; trade-press range 10 to 22 USD/t, unsourced")
     add(E, "Missed-connection cost", "Not set; prohibitive in case D's estimate" if c["missed_connection_cost_usd"] is None else f"{c['missed_connection_cost_usd']:,.0f} USD",
@@ -148,8 +148,8 @@ def rows(sc: es.Scenario, perf: es.PerformanceModel, raw: dict) -> list[tuple[st
     I = "Information availability"
     add(I, "Case A (rule)", "ADS-B Out state and flight plans; no weight, cost index or connections", "Assumption",
         f"Today's information; one descent, {sc.geometry['case_a_moves_first']} first \\cite{{rantanen2012conflictManeuvers}}")
-    add(I, "Case B (nominal model)", f"As A, plus the type's nominal mass ({nom:,.0f} kg) and a typical cost index", "Assumption", "No airline share (D-019)")
-    add(I, "Case C (shared data)", "As A, plus each flight's gross weight and cost index from its airline", "Assumption", "The airline's share (D-019)")
+    add(I, "Case B (nominal model)", f"As A, plus the type's nominal mass ({nom:,.0f} kg) and a typical cost index", "Assumption", "No airline share")
+    add(I, "Case C (shared data)", "As A, plus each flight's gross weight and cost index from its airline", "Assumption", "The airline's share")
     add(I, "Case D (shared data and connections)", "As C, plus each flight's delay margin before connections are lost", "Assumption", "The airline keeps its schedule, states one number")
     return out
 

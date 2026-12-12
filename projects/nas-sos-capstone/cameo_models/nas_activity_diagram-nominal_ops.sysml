@@ -36,7 +36,7 @@ package NominalOpsActivity {
     }
 
     action def ResolveConflict {
-        doc /* The studied decision (D-007, D-020): the sector controller resolves one
+        doc /* The studied decision: the sector controller resolves one
          * predicted conflict. The branch is the experiment's information level: case A
          * applies the controller's rule, case B scores options with a nominal weight per
          * type, cases C and D score them with the airline's shared data. */
@@ -92,7 +92,7 @@ package NominalOpsActivity {
         then action crewReadBackAndAccept {
             doc /* The crew reads back and accepts, or says "unable" (HLR-CRW-02; JO 7110.65BB
              * 2-4-3). Only an accepted clearance becomes the aircraft's operational intent
-             * (AircraftStates, D-053). */
+             * (AircraftStates). */
         }
         // The crew's answer (D-053). "Unable" sends the decision back to the controller,
         // which costs a refused clearance and a second one: extra instructions, as the

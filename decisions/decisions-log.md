@@ -6,6 +6,21 @@ supersedes it and link back with `[[decisions-log]]`-style references or a direc
 
 ---
 
+## D-055 — Ten boundary stakeholders reclassified from indirect to no trajectory-decision impact
+
+**Date:** 2026-12-12
+**Status:** active. Owner direction, hand markup of the 2026-12-12 build (Table 12 continued: "Indirect" bracketed, "No"; "Change here? in xlsx."). Applied by Claude; transcription in `projects/nas-sos-capstone/handwritten/2026-12-12_main.md`, item 61.1.
+
+**Decision:** In `knowledge/models/capstone_stakeholder_assessment.xlsx`, Trajectory-Decision Impact changes from Indirect to No for climate organizations, families of passengers, governments, insurers, international treaty organizations, investors and shareholders, labor regulators, lessors, passengers (social, low importance) and the tourism industry. Each decision score falls from 2 to 1; the recommended treatment stays "Boundary input / omit", so the kept stakeholders and the System of Interest are unchanged.
+
+**Rationale (Claude's reading of the markup; owner approved 2026-12-12):** None of these parties acts on a trajectory decision, even indirectly; their influence reaches the NAS only through other stakeholders (operators, the FAA) already scored.
+
+**Alternatives considered:** Leave them as Indirect (rejected by the owner's markup).
+
+**Evidence / source:** `handwritten/2026-12-12_main.pdf`, printed page 61.
+
+---
+
 ## D-054 — HLR-ACF-05 verified by inspection, met in every case; "met" covers inspection as well as test or analysis
 
 **Date:** 2026-12-12
