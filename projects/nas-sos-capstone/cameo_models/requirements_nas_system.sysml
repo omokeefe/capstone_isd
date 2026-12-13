@@ -549,7 +549,7 @@ package SystemLevelRequirements {
         public import RequirementDefinitions::*;
 
         requirement <'SLR-APT-04'> aircraftReadyAtOffBlockTime : SystemLevelRequirement {
-            doc /* The NAS shall have each aircraft fuelled, loaded and sealed by its scheduled off-
+            doc /* The NAS shall have each aircraft fueled, loaded and sealed by its scheduled off-
              * block time.
              */
             :>> status = RequirementStatus::draft;

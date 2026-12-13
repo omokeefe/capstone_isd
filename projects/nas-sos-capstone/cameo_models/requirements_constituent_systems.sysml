@@ -537,7 +537,7 @@ package ConstituentSystemRequirements {
         public import RequirementDefinitions::*;
 
         requirement <'HLR-APT-01'> aircraftReadyByOffBlockTime : ConstituentSystemRequirement {
-            doc /* Airport operations shall have each aircraft fuelled, loaded and sealed by its
+            doc /* Airport operations shall have each aircraft fueled, loaded and sealed by its
              * scheduled off-block time.
              */
             :>> status = RequirementStatus::draft;

@@ -73,7 +73,7 @@ Six stakeholder objectives remain: safety, efficiency, environmental impact, sch
 \subsubsection{Objectives and Conflicts}
 \label{sec:objectives-results}
 
-Each stakeholder kept in scope pursues a different objective when an aircraft's trajectory is changed. The airline wants the lowest cost for its flights, which combines fuel, time, and the consequences of a late arrival for connecting passengers. Air traffic control wants separation assured with a workload the sector team can sustain (preferrably minimal), and a traffic picture that stays predictable. The flight crew wants instructions the aircraft can fly, given with enough time to comfortably execute them.
+Each stakeholder kept in scope pursues a different objective when an aircraft's trajectory is changed. The airline wants the lowest cost for its flights, which combines fuel, time, and the consequences of a late arrival for connecting passengers. Air traffic control wants separation assured with a workload the sector team can sustain (preferably minimal), and a traffic picture that stays predictable. The flight crew wants instructions the aircraft can fly, given with enough time to comfortably execute them.
 
 Some of these objectives align. Burning less fuel generally lowers the airline's cost and lowers carbon dioxide emissions together. Air traffic control's wish for predictability and the airline's wish to keep its schedule both favor aircraft that fly what was planned.
 
@@ -114,9 +114,9 @@ The System of Interest is drawn from the systems of Figure~\ref{fig:sos-explorat
 
 This subsection covers step 3 of Table~\ref{tab:se-processes}. In order for the objectives of the NAS to be accomplished, they must be enacted through its subsystems. Documenting each objective in the form of a stakeholder requirement that must be met enables the analysis of how they're enacted and realized. 30 stakeholder requirements capture the problem domain that's being addressed through the NAS. 
 
-The airline desires for efficient and timely execution of its flights, providing for minimally interrupted transport of paying customers from each origin to each destination through 6 requirements, 4 of which are kept for the study. From these, 11 system-level requirements are levied on the NAS, which were further decomposed into 22 requirements that are distributed amongst the NAS systems, including the aircraft which provides the physical execution of the flight and transport of passengers, airline flight operations, whom plan and prioritize flights, flight crew whom control and manage the flights, and air traffic control, who seek to ensure the flight is executed as filed and that all deviations are efficiently and safely handled.
+The airline desires for efficient and timely execution of its flights, providing for minimally interrupted transport of paying customers from each origin to each destination through 6 requirements, 4 of which are kept for the study. From these, 11 system-level requirements are levied on the NAS, which were further decomposed into 22 requirements that are distributed amongst the NAS systems, including the aircraft which provides the physical execution of the flight and transport of passengers, airline flight operations, who plan and prioritize flights, flight crew who control and manage the flights, and air traffic control, who seek to ensure the flight is executed as filed and that all deviations are efficiently and safely handled.
 
-The air traffic management system of the NAS provides for safe execution of all flights in the NAS, ensuring lateral and vertical separations are maintained and monitored in a manner tractible for its controllers and supporting infrastructure, which is captured in 5 requirements of which 3 are maintained for the study. 10 SLRs are decomposed for the NAS from the maintained stakeholder requirements, and are further decomposed into 17 HLRs that are distributed across the systems of the NAS. 
+The air traffic management system of the NAS provides for safe execution of all flights in the NAS, ensuring lateral and vertical separations are maintained and monitored in a manner tractable for its controllers and supporting infrastructure, which is captured in 5 requirements of which 3 are maintained for the study. 10 SLRs are decomposed for the NAS from the maintained stakeholder requirements, and are further decomposed into 17 HLRs that are distributed across the systems of the NAS. 
 
 The flight crew have final responsibility for the flight, but are at the mercy of the governing systems. Their need for timely, up-to-date, and accurate information about their flight and those around them are captured in 8 requirements, 4 of which are kept for the study. 14 requirements are ascribed to the NAS as a whole, which are decomposed into 35 requirements levied on individual systems. These requirements drive the safe planning and execution of the flight, as well as the exchange of information necessary to ensure that occurs. 
 
@@ -162,7 +162,7 @@ The studied model carries an abstraction of that thread, as conceived in Section
 
 \input{figures/sysml/fig-nominalOpsActivity}
 
-This is a benefit of using MBSE because the objectives are documented and traced to the decision they bear on, which illucidates which parts of the thread need detail and which can stay abstract, enabling tightly scoped development and analysis.
+This is a benefit of using MBSE because the objectives are documented and traced to the decision they bear on, which elucidates which parts of the thread need detail and which can stay abstract, enabling tightly scoped development and analysis.
 
 The example conflict sits inside the fly en route action, which is decomposed in Figure~\ref{fig:sysml-flyEnrouteActivity}. 
 \input{figures/sysml/fig-flyEnrouteActivity}
